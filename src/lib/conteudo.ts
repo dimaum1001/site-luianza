@@ -9,6 +9,7 @@ import connectJson from '../content/connect.json';
 import lojaJson from '../content/loja.json';
 import velasJson from '../content/velas-luianza.json';
 import espiritualidadeJson from '../content/espiritualidade.json';
+import empresasJson from '../content/empresas.json';
 import { CATEGORIAS, INTENCOES, TRADICOES } from './taxonomia';
 
 const perfil = z.object({ usuario: z.string(), url: z.url() });
@@ -100,6 +101,14 @@ const siteSchema = z.object({
       ),
     }),
     chamada: z.object({ titulo: z.string(), texto: z.string() }),
+  }),
+  pagina404: z.object({
+    rotulo: z.string(),
+    titulo: z.string(),
+    texto: z.string(),
+    sugestoes: z.string(),
+    links: z.array(z.object({ href: z.string(), texto: z.string() })),
+    contato: z.string(),
   }),
   contatoPagina: z.object({
     seo: z.object({ titulo: z.string(), descricao: z.string() }),
@@ -229,6 +238,55 @@ const espiritualidadeSchema = z.object({
   encomenda: z.object({ titulo: z.string(), texto: z.string(), botao: z.string(), mensagem: z.string() }),
 });
 
+const empresasSchema = z.object({
+  seo: seoSchema,
+  abertura: z.object({
+    rotulo: z.string(),
+    titulo: z.string(),
+    texto: z.string(),
+    botao: z.string(),
+    imagem: z.string(),
+    alt: z.string(),
+  }),
+  ofertas: z.object({
+    titulo: z.string(),
+    itens: z.array(
+      texto.extend({
+        icone: z.enum(['presente', 'pessoas', 'calendario', 'chama', 'coracao', 'folha', 'brilho']),
+        detalhes: z.array(z.string()),
+      }),
+    ),
+  }),
+  comoFunciona: z.object({ titulo: z.string(), passos: z.array(texto) }),
+  formulario: z.object({
+    rotulo: z.string(),
+    titulo: z.string(),
+    texto: z.string(),
+    nome: z.string(),
+    organizacao: z.string(),
+    tipo: z.object({ rotulo: z.string(), opcoes: z.array(z.string()).min(1) }),
+    interesse: z.object({ rotulo: z.string(), opcoes: z.array(z.string()).min(1) }),
+    quantidade: z.string(),
+    data: z.string(),
+    dataAjuda: z.string(),
+    cidade: z.string(),
+    mensagem: z.string(),
+    mensagemAjuda: z.string(),
+    botaoWhatsapp: z.string(),
+    botaoEmail: z.string(),
+    assuntoEmail: z.string(),
+    obrigatorio: z.string(),
+    erro: z.string(),
+    sucesso: z.string(),
+    semJavascript: z.string(),
+  }),
+  perguntas: z.object({
+    titulo: z.string(),
+    itens: z.array(z.object({ pergunta: z.string(), resposta: z.string() })),
+  }),
+  chamada: z.object({ titulo: z.string(), texto: z.string(), mensagem: z.string() }),
+});
+
 function validar<T>(nome: string, schema: z.ZodType<T>, dados: unknown): T {
   const resultado = schema.safeParse(dados);
   if (!resultado.success) {
@@ -243,4 +301,5 @@ export const connect = validar('connect.json', connectSchema, connectJson);
 export const loja = validar('loja.json', lojaSchema, lojaJson);
 export const velasLuianza = validar('velas-luianza.json', velasSchema, velasJson);
 export const espiritualidade = validar('espiritualidade.json', espiritualidadeSchema, espiritualidadeJson);
+export const empresas = validar('empresas.json', empresasSchema, empresasJson);
 export type Site = typeof site;

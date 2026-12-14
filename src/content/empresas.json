@@ -1,0 +1,128 @@
+{
+  "seo": {
+    "titulo": "Para empresas e escolas",
+    "descricao": "Kits de autocuidado sob medida e encontros de bem-estar para equipes de empresas e escolas em São Paulo. Peça um orçamento pelo WhatsApp."
+  },
+  "abertura": {
+    "rotulo": "Para empresas e escolas",
+    "titulo": "Um cuidado que a equipe sente",
+    "texto": "Kits de autocuidado sob medida e encontros de acolhimento para quem cuida de pessoas no dia a dia: equipes, professores, colaboradores e parceiros.",
+    "botao": "Pedir orçamento",
+    "imagem": "placeholders/empresas.jpg",
+    "alt": "Caixas de presente com kits de autocuidado, velas e cartões"
+  },
+  "ofertas": {
+    "titulo": "O que podemos fazer juntos",
+    "itens": [
+      {
+        "icone": "presente",
+        "titulo": "Kits de autocuidado",
+        "texto": "Caixas montadas por encomenda, com velas aromáticas e um cartão com uma intenção. Você escolhe o tamanho, os aromas e a mensagem.",
+        "detalhes": [
+          "Para datas especiais, boas-vindas e agradecimentos",
+          "Cartão personalizado com a mensagem da sua empresa ou escola",
+          "Composição neutra, que acolhe pessoas de todas as crenças"
+        ]
+      },
+      {
+        "icone": "pessoas",
+        "titulo": "Encontros para equipes",
+        "texto": "Uma pausa de bem-estar no formato do Luianza Connect, conduzida por uma profissional convidada, na sua empresa ou escola.",
+        "detalhes": [
+          "Rodas de conversa sobre temas de bem-estar",
+          "Duração e número de participantes combinados com você",
+          "Um espaço de acolhimento, não uma sessão de terapia"
+        ]
+      },
+      {
+        "icone": "calendario",
+        "titulo": "Datas que pedem cuidado",
+        "texto": "Ações pensadas para os momentos em que a equipe merece um carinho a mais.",
+        "detalhes": [
+          "Dia Internacional da Mulher e Dia dos Professores",
+          "Fim de ano, aniversários de empresa e eventos internos",
+          "Semanas de qualidade de vida e de bem-estar"
+        ]
+      }
+    ]
+  },
+  "comoFunciona": {
+    "titulo": "Como funciona",
+    "passos": [
+      {
+        "titulo": "Conte o que você precisa",
+        "texto": "Preencha o formulário abaixo. Ele abre o WhatsApp com a sua mensagem pronta."
+      },
+      {
+        "titulo": "Montamos a proposta",
+        "texto": "Sugerimos itens, aromas, formato e valores de acordo com a ocasião e o orçamento."
+      },
+      {
+        "titulo": "Aprovação e produção",
+        "texto": "Com tudo combinado, preparamos os kits ou o encontro com o cuidado de cada detalhe."
+      },
+      {
+        "titulo": "Entrega",
+        "texto": "Entregamos em São Paulo e região. Para outras cidades, consulte o envio."
+      }
+    ]
+  },
+  "formulario": {
+    "rotulo": "Orçamento",
+    "titulo": "Peça um orçamento",
+    "texto": "Quanto mais detalhes, mais certeira a proposta. Nenhum dado fica guardado no site: a mensagem é montada no seu aparelho e você revisa antes de enviar.",
+    "nome": "Seu nome",
+    "organizacao": "Empresa ou escola",
+    "tipo": {
+      "rotulo": "Tipo de organização",
+      "opcoes": ["Empresa", "Escola", "Outra instituição"]
+    },
+    "interesse": {
+      "rotulo": "Tenho interesse em",
+      "opcoes": ["Kits de autocuidado", "Encontro para a equipe", "Ainda não sei, quero sugestões"]
+    },
+    "quantidade": "Quantidade aproximada de pessoas ou kits",
+    "data": "Para quando?",
+    "dataAjuda": "Uma data ou um período, por exemplo: começo de março.",
+    "cidade": "Cidade da entrega ou do encontro",
+    "mensagem": "Conte um pouco mais (opcional)",
+    "mensagemAjuda": "Ocasião, aromas preferidos, faixa de orçamento, mensagem do cartão…",
+    "botaoWhatsapp": "Enviar pelo WhatsApp",
+    "botaoEmail": "Enviar por e-mail",
+    "assuntoEmail": "Orçamento pelo site",
+    "obrigatorio": "Campos com * são obrigatórios.",
+    "erro": "Preencha os campos obrigatórios marcados com *.",
+    "sucesso": "Pronto! A sua mensagem foi aberta no WhatsApp ou no e-mail. É só revisar e enviar.",
+    "semJavascript": "Prefere falar direto? Chame a gente no WhatsApp ou escreva para o nosso e-mail."
+  },
+  "perguntas": {
+    "titulo": "Perguntas frequentes",
+    "itens": [
+      {
+        "pergunta": "Existe pedido mínimo?",
+        "resposta": "Os kits são feitos por encomenda. A quantidade mínima depende do modelo escolhido: conte o que você precisa e indicamos o melhor formato."
+      },
+      {
+        "pergunta": "Com quanto tempo de antecedência devo pedir?",
+        "resposta": "O ideal é pedir com pelo menos 15 dias de antecedência. Para quantidades maiores ou datas muito procuradas, como fim de ano, quanto antes, melhor."
+      },
+      {
+        "pergunta": "Dá para personalizar com a marca da empresa ou da escola?",
+        "resposta": "Sim. O cartão que acompanha cada kit pode levar a sua mensagem e a sua marca. Outras personalizações são combinadas no orçamento."
+      },
+      {
+        "pergunta": "Os kits têm itens religiosos?",
+        "resposta": "Não. Os kits para empresas e escolas são pensados para acolher pessoas de todas as crenças, com velas aromáticas e mensagens de cuidado."
+      },
+      {
+        "pergunta": "O encontro para equipes é uma sessão de terapia?",
+        "resposta": "Não. É um momento de bem-estar e acolhimento, conduzido por uma profissional convidada. Não substitui acompanhamento psicológico ou médico."
+      }
+    ]
+  },
+  "chamada": {
+    "titulo": "Vamos cuidar da sua equipe?",
+    "texto": "Fale com a gente e receba uma proposta feita para a sua ocasião.",
+    "mensagem": "Olá, Luianza! Vim pela página de empresas e escolas e gostaria de um orçamento."
+  }
+}

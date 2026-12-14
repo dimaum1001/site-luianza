@@ -1,0 +1,75 @@
+---
+/** Página de erro 404. Textos em src/content/site.json → "pagina404". */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divisor from '../components/Divisor.astro';
+import Icone from '../components/Icone.astro';
+import { site } from '../lib/conteudo';
+import { linkWhatsApp } from '../lib/whatsapp';
+
+const t = site.pagina404;
+---
+
+<BaseLayout titulo={t.titulo} descricao={t.texto} semIndexar>
+  <section class="relative overflow-hidden" aria-labelledby="titulo-404">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-48 left-1/2 size-[38rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.6),transparent)]"
+    >
+    </div>
+    <div class="container-site relative max-w-2xl py-20 text-center sm:py-28">
+      <!-- Vela de pavio apagado, com um fio de fumaça -->
+      <svg aria-hidden="true" viewBox="0 0 80 120" class="mx-auto h-32 w-auto text-cobre" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path class="fumaca" d="M40 46c-4-5 4-9 0-14s4-9 0-14" opacity="0.55" />
+        <path d="M40 46v8" stroke-width="2" />
+        <rect x="24" y="54" width="32" height="56" rx="4" class="fill-areia" />
+        <path d="M28 62c4 2 8 2 12 0" opacity="0.6" />
+        <path d="M16 112h48" />
+      </svg>
+
+      <p class="rotulo mt-8">{t.rotulo}</p>
+      <h1 id="titulo-404" class="mt-4 text-5xl sm:text-6xl">{t.titulo}</h1>
+      <Divisor class="mt-6" />
+      <p class="mx-auto mt-6 max-w-lg text-lg text-grafite-suave">{t.texto}</p>
+
+      <h2 class="mt-12 text-2xl">{t.sugestoes}</h2>
+      <ul class="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-3">
+        {
+          t.links.map((l, i) => (
+            <li>
+              <a href={l.href} class:list={['btn', i === 0 ? 'btn-primario' : 'btn-secundario']}>
+                {l.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-12 text-grafite-suave">
+        <a href={linkWhatsApp('Olá, Luianza! Não encontrei uma página no site e queria ajuda.')} target="_blank" rel="noopener" class="inline-flex items-center gap-2">
+          <Icone nome="whatsapp" class="size-5" />
+          {t.contato}
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .fumaca {
+      animation: subir 4s ease-in-out infinite;
+    }
+  }
+  @keyframes subir {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: translateY(2px);
+    }
+    50% {
+      opacity: 0.6;
+      transform: translateY(-3px);
+    }
+  }
+</style>

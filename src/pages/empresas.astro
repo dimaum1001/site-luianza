@@ -1,0 +1,334 @@
+---
+/**
+ * Para empresas e escolas. Textos em src/content/empresas.json.
+ * O formulário não envia nada para servidor: monta a mensagem no aparelho da pessoa e abre
+ * o WhatsApp ou o e-mail, conforme QUOTE_FORM_MODE em src/config.ts.
+ */
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import Perguntas from '../components/Perguntas.astro';
+import Icone from '../components/Icone.astro';
+import { empresas as e, site } from '../lib/conteudo';
+import { imagem } from '../lib/imagens';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { negocioLocal, trilhaJsonLd } from '../lib/schema-org';
+import { QUOTE_FORM_MODE } from '../config';
+
+const { contato } = site;
+const f = e.formulario;
+const viaEmail = QUOTE_FORM_MODE === 'email';
+const foto = imagem(e.abertura.imagem);
+
+const jsonLd = [
+  negocioLocal(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: e.perguntas.itens.map((p) => ({
+      '@type': 'Question',
+      name: p.pergunta,
+      acceptedAnswer: { '@type': 'Answer', text: p.resposta },
+    })),
+  },
+  trilhaJsonLd([
+    { nome: 'Início', href: '/' },
+    { nome: 'Empresas e escolas', href: '/empresas' },
+  ]),
+];
+
+const campo =
+  'mt-2 block w-full rounded-xl border border-linha bg-creme px-4 py-3 text-grafite placeholder:text-grafite-suave/70 focus:border-bronze focus:outline-2 focus:outline-offset-2 focus:outline-ouro';
+const rotuloCampo = 'block font-medium text-grafite';
+---
+
+<BaseLayout titulo={e.seo.titulo} descricao={e.seo.descricao} imagem={foto} imagemAlt={e.abertura.alt} jsonLd={jsonLd}>
+  <!-- Abertura -->
+  <section class="relative overflow-hidden bg-areia/50" aria-labelledby="titulo-empresas">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -left-40 -top-40 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.8),transparent)]"
+    >
+    </div>
+    <div class="container-site relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <p class="rotulo">{e.abertura.rotulo}</p>
+        <h1 id="titulo-empresas" class="mt-5 text-5xl sm:text-6xl">
+          <span class="texto-luz">{e.abertura.titulo}</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-lg text-lg text-grafite-suave lg:mx-0">{e.abertura.texto}</p>
+        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <a href="#orcamento" class="btn btn-primario">
+            {e.abertura.botao}
+            <Icone nome="seta" class="size-4" />
+          </a>
+          <a href={linkWhatsApp(e.chamada.mensagem)} class="btn btn-secundario" target="_blank" rel="noopener">
+            <Icone nome="whatsapp" />
+            Falar no WhatsApp
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+      <div class="mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[2rem] bg-areia shadow-suave">
+        <Picture
+          src={foto}
+          alt={e.abertura.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          class="size-full object-cover"
+          layout="none"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Ofertas -->
+  <section class="py-20 sm:py-28" aria-labelledby="titulo-ofertas">
+    <div class="container-site">
+      <TituloSecao id="titulo-ofertas" titulo={e.ofertas.titulo} />
+      <ul class="mt-14 grid gap-6 lg:grid-cols-3">
+        {
+          e.ofertas.itens.map((o) => (
+            <li class="cartao flex flex-col bg-creme p-8">
+              <span class="grid size-14 place-items-center rounded-full bg-areia text-cobre">
+                <Icone nome={o.icone} class="size-7" />
+              </span>
+              <h3 class="mt-5 text-3xl">{o.titulo}</h3>
+              <p class="mt-3 text-grafite-suave">{o.texto}</p>
+              <ul class="mt-6 space-y-3 border-t border-linha pt-6 text-[0.98rem]">
+                {o.detalhes.map((d) => (
+                  <li class="flex gap-3">
+                    <Icone nome="check" class="mt-1 size-4 shrink-0 text-cobre" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="border-y border-linha/70 bg-areia/60 py-20 sm:py-24" aria-labelledby="titulo-como">
+    <div class="container-site">
+      <TituloSecao id="titulo-como" titulo={e.comoFunciona.titulo} />
+      <ol class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          e.comoFunciona.passos.map((p, i) => (
+            <li class="text-center">
+              <span class="mx-auto grid size-14 place-items-center rounded-full border border-ouro bg-creme font-serif text-2xl text-bronze [font-variant-numeric:lining-nums]">
+                {i + 1}
+              </span>
+              <h3 class="mt-5 text-2xl">{p.titulo}</h3>
+              <p class="mt-2 text-grafite-suave">{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Formulário de orçamento -->
+  <section id="orcamento" class="scroll-mt-24 py-20 sm:py-28" aria-labelledby="titulo-orcamento">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <p class="rotulo">{f.rotulo}</p>
+        <h2 id="titulo-orcamento" class="mt-4 text-4xl sm:text-5xl">{f.titulo}</h2>
+        <p class="mt-5 text-lg text-grafite-suave">{f.texto}</p>
+        <ul class="mt-8 space-y-4">
+          <li>
+            <a href={linkWhatsApp(e.chamada.mensagem)} target="_blank" rel="noopener" class="inline-flex items-center gap-3">
+              <Icone nome="whatsapp" class="size-5 text-cobre" />
+              {contato.whatsappExibicao}
+              <span class="sr-only">(WhatsApp, abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contato.emailOrcamentos}`} class="inline-flex items-center gap-3 break-all">
+              <Icone nome="email" class="size-5 shrink-0 text-cobre" />
+              {contato.emailOrcamentos}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <form
+        class="cartao bg-creme p-6 sm:p-10"
+        action="#orcamento"
+        novalidate
+        data-orcamento
+        data-modo={QUOTE_FORM_MODE}
+        data-whatsapp={contato.whatsapp}
+        data-email={contato.emailOrcamentos}
+        data-assunto={f.assuntoEmail}
+        data-erro={f.erro}
+        data-sucesso={f.sucesso}
+      >
+        <p class="text-sm text-grafite-suave">{f.obrigatorio}</p>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="orc-nome" class={rotuloCampo}>{f.nome} <span aria-hidden="true" class="text-cobre">*</span></label>
+            <input id="orc-nome" name="nome" type="text" autocomplete="name" required class={campo} />
+          </div>
+          <div>
+            <label for="orc-org" class={rotuloCampo}>{f.organizacao} <span aria-hidden="true" class="text-cobre">*</span></label>
+            <input id="orc-org" name="organizacao" type="text" autocomplete="organization" required class={campo} />
+          </div>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class={rotuloCampo}>{f.tipo.rotulo}</legend>
+          <div class="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+            {
+              f.tipo.opcoes.map((o, i) => (
+                <label class="inline-flex min-h-11 cursor-pointer items-center gap-3">
+                  <input type="radio" name="tipo" value={o} checked={i === 0} class="size-5 accent-bronze" />
+                  {o}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-6" data-grupo-obrigatorio aria-describedby="orc-erro-interesse">
+          <legend class={rotuloCampo}>{f.interesse.rotulo} <span aria-hidden="true" class="text-cobre">*</span></legend>
+          <div class="mt-3 grid gap-3">
+            {
+              f.interesse.opcoes.map((o) => (
+                <label class="inline-flex min-h-11 cursor-pointer items-center gap-3">
+                  <input type="checkbox" name="interesse" value={o} class="size-5 accent-bronze" />
+                  {o}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="orc-qtd" class={rotuloCampo}>{f.quantidade}</label>
+            <input id="orc-qtd" name="quantidade" type="text" inputmode="numeric" class={campo} />
+          </div>
+          <div>
+            <label for="orc-cidade" class={rotuloCampo}>{f.cidade}</label>
+            <input id="orc-cidade" name="cidade" type="text" autocomplete="address-level2" value={contato.cidade} class={campo} />
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="orc-data" class={rotuloCampo}>{f.data}</label>
+          <input id="orc-data" name="data" type="text" aria-describedby="orc-data-ajuda" class={campo} />
+          <p id="orc-data-ajuda" class="mt-2 text-sm text-grafite-suave">{f.dataAjuda}</p>
+        </div>
+
+        <div class="mt-6">
+          <label for="orc-msg" class={rotuloCampo}>{f.mensagem}</label>
+          <textarea id="orc-msg" name="mensagem" rows="4" aria-describedby="orc-msg-ajuda" class={campo}></textarea>
+          <p id="orc-msg-ajuda" class="mt-2 text-sm text-grafite-suave">{f.mensagemAjuda}</p>
+        </div>
+
+        <p id="orc-erro-interesse" class="mt-6 font-medium text-bronze-escuro" role="status" aria-live="polite" data-aviso></p>
+
+        <button type="submit" class="btn btn-primario mt-4 w-full sm:w-auto">
+          <Icone nome={viaEmail ? 'email' : 'whatsapp'} />
+          {viaEmail ? f.botaoEmail : f.botaoWhatsapp}
+          {!viaEmail && <span class="sr-only">(abre em nova aba)</span>}
+        </button>
+
+        <noscript>
+          <p class="mt-6 rounded-xl bg-areia p-4 text-sm">
+            {f.semJavascript}
+            <a href={linkWhatsApp(e.chamada.mensagem)}>WhatsApp</a> · <a href={`mailto:${contato.emailOrcamentos}`}>{contato.emailOrcamentos}</a>
+          </p>
+        </noscript>
+      </form>
+    </div>
+  </section>
+
+  <!-- Perguntas -->
+  <section class="border-t border-linha/70 bg-areia/50 py-20 sm:py-28" aria-labelledby="titulo-perguntas">
+    <div class="container-site max-w-3xl">
+      <TituloSecao id="titulo-perguntas" titulo={e.perguntas.titulo} />
+      <div class="mt-12">
+        <Perguntas itens={e.perguntas.itens} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada -->
+  <section class="pt-20 pb-8" aria-labelledby="titulo-chamada-empresas">
+    <div class="container-site">
+      <div class="relative overflow-hidden rounded-3xl bg-bronze-escuro p-10 text-center text-creme sm:p-16">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(227_181_124/0.35),transparent)]"
+        >
+        </div>
+        <Icone nome="chama" class="relative mx-auto size-10 text-ouro" />
+        <h2 id="titulo-chamada-empresas" class="relative mt-4 text-4xl text-creme sm:text-5xl">{e.chamada.titulo}</h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-lg text-creme/85">{e.chamada.texto}</p>
+        <a href={linkWhatsApp(e.chamada.mensagem)} class="btn btn-claro relative mt-8" target="_blank" rel="noopener">
+          <Icone nome="whatsapp" />
+          Falar no WhatsApp
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-orcamento]');
+
+  if (form) {
+    const aviso = form.querySelector<HTMLElement>('[data-aviso]')!;
+    const grupo = form.querySelector<HTMLFieldSetElement>('[data-grupo-obrigatorio]')!;
+    const caixas = [...grupo.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+
+    const valor = (nome: string) => (form.elements.namedItem(nome) as HTMLInputElement | null)?.value.trim() ?? '';
+
+    caixas.forEach((c) => c.addEventListener('change', () => caixas[0].setCustomValidity('')));
+
+    form.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const marcados = caixas.filter((c) => c.checked).map((c) => c.value);
+      caixas[0].setCustomValidity(marcados.length ? '' : 'Escolha ao menos uma opção.');
+
+      if (!form.checkValidity()) {
+        aviso.textContent = form.dataset.erro ?? '';
+        form.querySelector<HTMLElement>('input:invalid, textarea:invalid')?.focus();
+        return;
+      }
+
+      const viaEmail = form.dataset.modo === 'email';
+      const tipo = (form.querySelector<HTMLInputElement>('input[name="tipo"]:checked')?.value ?? '').trim();
+      const linha = (rotulo: string, texto: string) => (texto ? `${viaEmail ? rotulo : `*${rotulo}*`}: ${texto}` : '');
+      const linhas = [
+        'Olá, Luianza! Gostaria de um orçamento.',
+        '',
+        linha('Nome', valor('nome')),
+        linha(tipo || 'Organização', valor('organizacao')),
+        linha('Interesse', marcados.join(', ')),
+        linha('Quantidade', valor('quantidade')),
+        linha('Para quando', valor('data')),
+        linha('Cidade', valor('cidade')),
+        linha('Mais detalhes', valor('mensagem')),
+      ].filter((l, i) => i < 2 || l);
+      const mensagem = linhas.join('\n');
+
+      if (viaEmail) {
+        const assunto = `${form.dataset.assunto ?? 'Orçamento'}: ${valor('organizacao')}`;
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
+      } else {
+        window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(mensagem)}`, '_blank', 'noopener');
+      }
+      aviso.textContent = form.dataset.sucesso ?? '';
+    });
+  }
+</script>

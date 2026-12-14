@@ -1,0 +1,124 @@
+---
+/**
+ * Política de privacidade (LGPD). O texto fica em src/content/paginas/privacidade.md.
+ * O quadro "Em resumo" mostra automaticamente se há ferramentas de medição ativas (src/config.ts → ANALYTICS).
+ */
+import { z } from 'astro/zod';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divisor from '../components/Divisor.astro';
+import Icone from '../components/Icone.astro';
+import { Content, frontmatter } from '../content/paginas/privacidade.md';
+import { site } from '../lib/conteudo';
+import { formatarData } from '../lib/formato';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { trilhaJsonLd } from '../lib/schema-org';
+import { ANALYTICS } from '../config';
+
+const resultado = z
+  .object({
+    titulo: z.string(),
+    descricao: z.string(),
+    atualizadoEm: z.coerce.date(),
+    responsavel: z.string().default(''),
+    cnpj: z.string().default(''),
+    resumo: z.array(z.string()).min(1),
+    cookiesSem: z.string(),
+    cookiesCom: z.string(),
+  })
+  .safeParse(frontmatter);
+if (!resultado.success) {
+  throw new Error(`Erro em src/content/paginas/privacidade.md:\n${z.prettifyError(resultado.error)}`);
+}
+const p = resultado.data;
+const { contato } = site;
+const temAnalytics = Boolean(ANALYTICS.googleAnalyticsId || ANALYTICS.metaPixelId);
+---
+
+<BaseLayout
+  titulo={p.titulo}
+  descricao={p.descricao}
+  jsonLd={trilhaJsonLd([
+    { nome: 'Início', href: '/' },
+    { nome: p.titulo, href: '/privacidade' },
+  ])}
+>
+  <section class="bg-areia/50" aria-labelledby="titulo-privacidade">
+    <div class="container-site max-w-3xl pb-14 pt-14 text-center sm:pt-20">
+      <p class="rotulo">LGPD</p>
+      <h1 id="titulo-privacidade" class="mt-4 text-5xl sm:text-6xl">{p.titulo}</h1>
+      <Divisor class="mt-6" />
+      <p class="mt-6 text-grafite-suave">
+        Última atualização: <time datetime={p.atualizadoEm.toISOString().slice(0, 10)}>{formatarData(p.atualizadoEm)}</time>
+      </p>
+    </div>
+  </section>
+
+  <div class="container-site max-w-3xl py-14 sm:py-20">
+    <!-- Em resumo -->
+    <section class="cartao bg-creme p-7 sm:p-9" aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo" class="text-3xl">Em resumo</h2>
+      <ul class="mt-5 space-y-3">
+        {
+          p.resumo.map((item) => (
+            <li class="flex gap-3">
+              <Icone nome="check" class="mt-1 size-5 shrink-0 text-cobre" />
+              {item}
+            </li>
+          ))
+        }
+        <li class="flex gap-3">
+          <Icone nome="check" class="mt-1 size-5 shrink-0 text-cobre" />
+          <span>
+            {temAnalytics ? p.cookiesCom : p.cookiesSem}
+            {
+              temAnalytics && (
+                <button type="button" class="ml-1 cursor-pointer font-medium text-bronze underline decoration-ouro underline-offset-4" data-abrir-consentimento>
+                  Mudar a minha escolha
+                </button>
+              )
+            }
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <article class="prosa mt-14 text-grafite [&_a]:font-medium [&_strong]:font-medium [&_strong]:text-grafite">
+      <Content />
+    </article>
+
+    <!-- Contato sobre dados -->
+    <section class="mt-14 rounded-2xl border border-linha bg-areia/50 p-7 sm:p-9" aria-labelledby="titulo-contato-dados">
+      <h2 id="titulo-contato-dados" class="text-3xl">Fale com a gente sobre os seus dados</h2>
+      <dl class="mt-5 space-y-3">
+        {
+          p.responsavel && (
+            <div>
+              <dt class="inline font-medium">Responsável: </dt>
+              <dd class="inline">{p.responsavel}</dd>
+            </div>
+          )
+        }
+        {
+          p.cnpj && (
+            <div>
+              <dt class="inline font-medium">CNPJ: </dt>
+              <dd class="inline">{p.cnpj}</dd>
+            </div>
+          )
+        }
+        <div class="flex items-center gap-3">
+          <dt><Icone nome="email" class="size-5 text-cobre" titulo="E-mail" /></dt>
+          <dd><a href={`mailto:${contato.email}`} class="break-all">{contato.email}</a></dd>
+        </div>
+        <div class="flex items-center gap-3">
+          <dt><Icone nome="whatsapp" class="size-5 text-cobre" titulo="WhatsApp" /></dt>
+          <dd>
+            <a href={linkWhatsApp('Olá, Luianza! Tenho uma dúvida sobre os meus dados pessoais.')} target="_blank" rel="noopener">
+              {contato.whatsappExibicao}<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</BaseLayout>

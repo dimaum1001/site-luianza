@@ -49,7 +49,11 @@ Para ver cores, fontes, botões e ícones do site, abra a página interna **/gui
 src/
 ├─ config.ts            ← chaves liga/desliga (Espiritualidade, orçamento, Google Analytics/Meta Pixel)
 ├─ content/
-│  ├─ site.json         ← WhatsApp, e-mails, Instagram, textos da Home e do Sobre
+│  ├─ site.json         ← WhatsApp, e-mails, Instagram, textos da Home, do Sobre, do Contato e da página 404
+│  ├─ connect.json      ← textos do Luianza Connect e da página do propósito
+│  ├─ empresas.json     ← textos e formulário da página Para empresas e escolas
+│  ├─ loja.json, velas-luianza.json, espiritualidade.json ← textos dessas páginas
+│  ├─ paginas/privacidade.md ← política de privacidade (LGPD)
 │  ├─ taxonomia.json    ← nomes e descrições das intenções, categorias e tradições
 │  ├─ products/         ← um arquivo .md por produto
 │  └─ events/           ← um arquivo .md por encontro do Luianza Connect
@@ -80,6 +84,23 @@ Abra `src/content/site.json` e troque o texto entre aspas. Cuidados:
 - **Fotos no site.json** (Home): use o caminho a partir de `src/assets`, por exemplo `"imagem": "placeholders/ambiente.jpg"`, e descreva a foto em `"alt"`.
 - **Home → frentes:** a ordem dos itens é a ordem dos cards. O card de Espiritualidade some sozinho quando a seção está desligada.
 - **Depoimentos:** só publique depoimentos com autorização da pessoa.
+- **Página 404** (endereço que não existe): textos em `site.json` → `pagina404`.
+
+### Para empresas e escolas (`/empresas`)
+
+Textos em `src/content/empresas.json`: ofertas, passo a passo, perguntas e todos os rótulos do formulário de orçamento.
+
+O formulário **não guarda nada**: ele monta a mensagem no aparelho da pessoa e abre o WhatsApp (ou o e-mail, se `QUOTE_FORM_MODE` for `'email'` em `src/config.ts`). No e-mail, vai para o endereço `emailOrcamentos` do `site.json`. Nome, empresa ou escola e ao menos um interesse são obrigatórios.
+
+### Política de privacidade (`/privacidade`)
+
+O texto fica em `src/content/paginas/privacidade.md`, em Markdown: `##` faz um título e `**texto**` deixa em negrito.
+
+- No topo do arquivo ficam a data da última atualização (`atualizadoEm`), o responsável e o **CNPJ**. Campo vazio (`''`) some da página.
+- O quadro "Em resumo" diz sozinho se o site usa ou não ferramentas de medição, de acordo com o `ANALYTICS` do `src/config.ts`.
+- Sempre que mudar a forma de tratar dados (por exemplo, ao ligar o Google Analytics ou começar a vender pelo site), atualize o texto e a data.
+
+> O texto é um ponto de partida escrito com base na LGPD. Peça para um(a) advogado(a) revisar antes de divulgar o site.
 
 ---
 
@@ -248,6 +269,8 @@ O site converte as fotos sozinho para WebP/AVIF, gera tamanhos para celular e co
 2. Em [vercel.com/new](https://vercel.com/new), importe o repositório. O Astro é detectado sozinho.
 3. Clique em **Deploy** e depois adicione o domínio em **Settings → Domains**.
 
+> Atenção: o plano gratuito da Vercel (Hobby) é só para uso pessoal e não comercial. Para a Luianza, prefira a Netlify.
+
 Com qualquer uma das duas, cada alteração enviada ao GitHub publica o site de novo automaticamente.
 
 ---
@@ -263,7 +286,9 @@ Com qualquer uma das duas, cada alteração enviada ao GitHub publica o site de 
 - [ ] Texto do Sobre, em primeira pessoa, escrito pela Bia
 - [ ] Revisar os textos do propósito do Connect e escrever a "palavra da Bia" (`connect.json` → `proposito`)
 - [ ] Depoimentos reais, com autorização
-- [ ] Páginas ainda não criadas, que já têm link no menu e no rodapé: **Empresas e escolas** (`/empresas`) e **Política de privacidade** (`/privacidade`). Também falta a página **404** personalizada.
+- [ ] Preencher o CNPJ na política de privacidade e pedir a revisão de um(a) advogado(a)
+- [ ] Revisar os textos de Empresas e escolas (prazos, pedido mínimo, personalização)
+- [ ] Foto real dos kits para empresas
 
 ---
 

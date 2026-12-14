@@ -201,5 +201,30 @@
         }
       ]
     }
+  },
+  "pagina404": {
+    "rotulo": "Erro 404",
+    "titulo": "Esta página se apagou",
+    "texto": "O endereço que você procurou não existe ou mudou de lugar. Mas não se preocupe: tem muita luz acesa por aqui.",
+    "sugestoes": "Que tal seguir por um destes caminhos?",
+    "links": [
+      {
+        "href": "/",
+        "texto": "Página inicial"
+      },
+      {
+        "href": "/connect",
+        "texto": "Luianza Connect"
+      },
+      {
+        "href": "/loja",
+        "texto": "Loja"
+      },
+      {
+        "href": "/contato",
+        "texto": "Contato"
+      }
+    ],
+    "contato": "Procurava algo específico? Fale com a gente no WhatsApp."
   }
 }
