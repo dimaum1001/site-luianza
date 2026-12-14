@@ -1,0 +1,120 @@
+---
+/**
+ * Cartão do próximo encontro do Luianza Connect (usado na Home e na página do Connect).
+ * Mostra nome/foto/registro da convidada só se estiverem preenchidos no arquivo do encontro.
+ */
+import { Picture } from 'astro:assets';
+import Icone from './Icone.astro';
+import fotoPadrao from '../assets/placeholders/evento.jpg';
+import type { Encontro } from '../lib/catalogo';
+import { convidada, inscricao, textoData, textoHorario, textoLocal, textoValor } from '../lib/encontros';
+
+interface Props {
+  encontro: Encontro;
+  /** Mostra o botão "Saiba mais sobre o Connect" (na Home). */
+  linkConnect?: boolean;
+  nivelTitulo?: 'h2' | 'h3';
+}
+
+const { encontro, linkConnect = false, nivelTitulo: Titulo = 'h3' } = Astro.props;
+const d = encontro.data;
+const foto = d.fotos[0] ?? { src: fotoPadrao, alt: 'Encontro do Luianza Connect' };
+const pessoa = convidada(encontro);
+const horario = textoHorario(encontro);
+const botao = inscricao(encontro);
+---
+
+<article class="cartao grid overflow-hidden bg-creme md:grid-cols-[1fr_1.1fr]">
+  <div class="relative aspect-[4/3] md:aspect-auto">
+    <Picture
+      src={foto.src}
+      alt={foto.alt}
+      formats={['avif', 'webp']}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 768px) 45vw, 100vw"
+      class="absolute inset-0 size-full object-cover"
+      layout="none"
+    />
+    <p class="absolute left-4 top-4 rounded-full bg-creme/95 px-4 py-1.5 text-sm font-medium text-bronze shadow-suave">
+      {textoValor(encontro)}
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-6 p-7 sm:p-10">
+    <div>
+      <p class="rotulo">Próximo encontro</p>
+      <Titulo class="mt-3 text-3xl sm:text-4xl">{d.titulo}</Titulo>
+      <p class="mt-2 font-serif text-xl italic text-bronze">{d.tema}</p>
+    </div>
+
+    <dl class="grid gap-4 text-[0.98rem]">
+      <div class="flex gap-3">
+        <dt><Icone nome="calendario" class="mt-0.5 size-5 text-cobre" titulo="Data" /></dt>
+        <dd>
+          {textoData(encontro)}
+          {horario && <span class="block text-grafite-suave">{horario}</span>}
+        </dd>
+      </div>
+      <div class="flex gap-3">
+        <dt><Icone nome="local" class="mt-0.5 size-5 text-cobre" titulo="Local" /></dt>
+        <dd>
+          {textoLocal(encontro)}
+          {
+            d.local.mapa && (
+              <a href={d.local.mapa} target="_blank" rel="noopener" class="block text-sm">
+                Ver no mapa<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            )
+          }
+        </dd>
+      </div>
+      <div class="flex gap-3">
+        <dt><Icone nome="maos" class="mt-0.5 size-5 text-cobre" titulo="Convidada" /></dt>
+        <dd class="flex items-center gap-3">
+          {
+            d.convidada.foto && d.convidada.nome && (
+              <Picture
+                src={d.convidada.foto.src}
+                alt={d.convidada.foto.alt}
+                formats={['avif', 'webp']}
+                width={96}
+                height={96}
+                class="size-12 rounded-full object-cover"
+                layout="fixed"
+              />
+            )
+          }
+          <span>
+            {pessoa.titulo}
+            {pessoa.detalhe && <span class="block text-grafite-suave">{pessoa.detalhe}</span>}
+          </span>
+        </dd>
+      </div>
+      {
+        d.vagas && (
+          <div class="flex gap-3">
+            <dt>
+              <Icone nome="pessoas" class="mt-0.5 size-5 text-cobre" titulo="Vagas" />
+            </dt>
+            <dd>{d.vagas} vagas</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <div class="mt-auto flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href={botao.href} class="btn btn-primario" target="_blank" rel="noopener">
+        <Icone nome={botao.viaWhatsApp ? 'whatsapp' : 'externo'} class="size-5" />
+        Quero participar
+        <span class="sr-only">{botao.viaWhatsApp ? '(pelo WhatsApp, abre em nova aba)' : '(abre em nova aba)'}</span>
+      </a>
+      {
+        linkConnect && (
+          <a href="/connect" class="btn btn-secundario">
+            Saiba mais sobre o Connect
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

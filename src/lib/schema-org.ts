@@ -4,6 +4,9 @@
  */
 import { SITE_URL } from '../config';
 import { site } from './conteudo';
+import type { Encontro } from './catalogo';
+import { isoSaoPaulo } from './formato';
+import { CONVIDADA_PADRAO } from './encontros';
 
 export const ID_NEGOCIO = `${SITE_URL}/#negocio`;
 
@@ -29,5 +32,49 @@ export function negocioLocal() {
     },
     areaServed: { '@type': 'City', name: contato.cidade },
     sameAs: [redes.instagram.url, redes.instagramConnect.url],
+  };
+}
+
+
+/** Dados estruturados de um encontro. Só gera quando há data definida. */
+export function eventoJsonLd(e: Encontro, url = `${SITE_URL}/connect`) {
+  const d = e.data;
+  if (!d.data) return undefined;
+  const { nome, endereco, bairro, cidade, uf } = d.local;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: d.titulo,
+    description: d.tema,
+    startDate: isoSaoPaulo(d.data, d.inicio),
+    ...(d.fim ? { endDate: isoSaoPaulo(d.data, d.fim) } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: nome ?? `${cidade} – ${uf}`,
+      address: {
+        '@type': 'PostalAddress',
+        ...(endereco ? { streetAddress: endereco } : {}),
+        ...(bairro ? { addressLocality: `${bairro}, ${cidade}` } : { addressLocality: cidade }),
+        addressRegion: uf,
+        addressCountry: 'BR',
+      },
+    },
+    organizer: { '@id': ID_NEGOCIO },
+    performer: { '@type': 'Person', name: d.convidada.nome ?? CONVIDADA_PADRAO },
+    isAccessibleForFree: d.gratuito,
+    ...(d.gratuito || d.preco
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: d.inscricao ?? url,
+            price: d.gratuito ? 0 : d.preco,
+            priceCurrency: 'BRL',
+            availability: 'https://schema.org/InStock',
+          },
+        }
+      : {}),
+    url,
   };
 }

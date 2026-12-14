@@ -56,6 +56,8 @@ Abra `src/content/site.json` e troque o texto entre aspas. Cuidados:
 - Mantenha as aspas `"` e as vírgulas no fim das linhas.
 - **WhatsApp:** só números, com 55 + DDD. Exemplo: `"5511914288952"`.
 - **Sobre:** cada item de `"paragrafos"` vira um parágrafo da página.
+- **Fotos no site.json** (Home): use o caminho a partir de `src/assets`, por exemplo `"imagem": "placeholders/ambiente.jpg"`, e descreva a foto em `"alt"`.
+- **Home → frentes:** a ordem dos itens é a ordem dos cards. O card de Espiritualidade some sozinho quando a seção está desligada.
 - **Depoimentos:** só publique depoimentos com autorização da pessoa.
 
 ---

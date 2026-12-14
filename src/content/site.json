@@ -29,11 +29,72 @@
       "titulo": "Acenda a sua intenção.",
       "texto": "Velas feitas com cuidado para os seus momentos de pausa, de fé e de recomeço. E encontros para mulheres que querem se ouvir com mais carinho.",
       "botaoPrincipal": "Conhecer a loja",
-      "botaoSecundario": "Falar no WhatsApp"
+      "botaoSecundario": "Falar no WhatsApp",
+      "imagem": "placeholders/ambiente.jpg",
+      "alt": "Vela acesa sobre uma mesa clara, com luz suave de fim de tarde"
+    },
+    "intencoes": {
+      "titulo": "Tudo começa com uma intenção",
+      "texto": "Calma para desacelerar, gratidão pelo que chegou, coragem para recomeçar. Escolha a sua e encontre a vela que acompanha esse momento."
     },
     "frentes": {
+      "rotulo": "O que fazemos",
       "titulo": "Uma luz para cada momento",
-      "texto": "Tudo começa com uma intenção. Escolha por onde quer começar."
+      "texto": "Velas para a casa e para a fé, encontros para mulheres e cuidado para equipes.",
+      "itens": [
+        {
+          "chave": "velas-aromaticas",
+          "titulo": "Velas aromáticas",
+          "texto": "Aromas para a casa, para presentear e para os seus momentos de pausa.",
+          "botao": "Ver velas aromáticas",
+          "link": "/loja/categoria/velas-aromaticas",
+          "imagem": "placeholders/produto-luz.jpg",
+          "alt": "Vela aromática em pote de vidro"
+        },
+        {
+          "chave": "velas-luianza",
+          "titulo": "Velas Luianza",
+          "texto": "Nossa fabricação própria: velas de 7 dias (250 g) e velas palito, em várias cores.",
+          "botao": "Conhecer as Velas Luianza",
+          "link": "/velas-luianza",
+          "imagem": "placeholders/produto-noite.jpg",
+          "alt": "Vela de 7 dias Luianza acesa"
+        },
+        {
+          "chave": "espiritualidade",
+          "titulo": "Espiritualidade",
+          "texto": "Velas, incensos, ervas e imagens para quem tem fé, de qualquer tradição.",
+          "botao": "Visitar Espiritualidade",
+          "link": "/espiritualidade",
+          "imagem": "placeholders/produto-terra.jpg",
+          "alt": "Incenso e vela sobre uma mesa de madeira"
+        },
+        {
+          "chave": "connect",
+          "titulo": "Luianza Connect",
+          "texto": "Encontros de acolhimento e bem-estar para mulheres, com uma profissional convidada a cada edição.",
+          "botao": "Conhecer o Connect",
+          "link": "/connect",
+          "imagem": "placeholders/evento.jpg",
+          "alt": "Mulheres reunidas em roda de conversa"
+        },
+        {
+          "chave": "empresas",
+          "titulo": "Empresas e escolas",
+          "texto": "Kits de autocuidado por encomenda e encontros para equipes.",
+          "botao": "Ver opções para equipes",
+          "link": "/empresas",
+          "imagem": "placeholders/empresas.jpg",
+          "alt": "Caixas de presente com kits de autocuidado"
+        }
+      ]
+    },
+    "connect": {
+      "rotulo": "Luianza Connect",
+      "titulo": "Um encontro para se ouvir com carinho",
+      "texto": "Encontros de acolhimento, bem-estar e autoconhecimento para mulheres. A cada edição, uma profissional convidada conduz a conversa. O primeiro encontro é gratuito.",
+      "semEncontro": "As próximas datas serão divulgadas em breve. Siga o Instagram do Luianza Connect para não perder.",
+      "aviso": "O Luianza Connect é um espaço de bem-estar e acolhimento. Não é terapia e não substitui acompanhamento profissional."
     },
     "depoimentos": {
       "titulo": "Quem já acendeu a sua intenção",
@@ -53,12 +114,16 @@
           "autora": "Nome e empresa",
           "contexto": "Kits para equipes"
         }
-      ]
+      ],
+      "rotulo": "Depoimentos"
     },
     "empresas": {
       "titulo": "Um cuidado para a sua equipe",
       "texto": "Kits de autocuidado sob medida e encontros de acolhimento para empresas e escolas. Para datas especiais, ações de bem-estar ou para dizer obrigado.",
-      "botao": "Pedir orçamento"
+      "botao": "Pedir orçamento",
+      "rotulo": "Para empresas e escolas",
+      "imagem": "placeholders/empresas.jpg",
+      "alt": "Kits de autocuidado embalados para presente"
     }
   },
   "sobre": {
