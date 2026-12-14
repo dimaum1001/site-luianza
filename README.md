@@ -7,16 +7,35 @@ Endereço: **https://luianza.com.br**
 
 ---
 
-## 1. Rodar no computador
+## 1. Rodar no computador (conferir antes de publicar)
 
-É preciso ter o **Node.js 22.12 ou mais novo** instalado ([nodejs.org](https://nodejs.org)).
+É preciso ter o **Node.js 22.12 ou mais novo** instalado ([nodejs.org](https://nodejs.org)). Para conferir, rode `node -v` no terminal.
+
+Abra o terminal **na pasta do projeto**. No VS Code: menu *Terminal → Novo terminal*, que já abre na pasta certa.
 
 ```bash
-npm install        # só na primeira vez
-npm run dev        # abre o site em http://localhost:4321 e atualiza sozinho a cada alteração
-npm run build      # confere erros e gera a versão final na pasta dist/
-npm run preview    # mostra a versão final gerada
+npm install        # só na primeira vez (ou quando o package.json mudar)
+npm run dev        # abre o site em modo de edição
 ```
+
+Abra **http://localhost:4321** no navegador. Cada arquivo salvo (texto, produto, foto) atualiza a página sozinho. Para parar, aperte `Ctrl + C` no terminal.
+
+**Ver no celular** (o celular precisa estar no mesmo Wi-Fi do computador):
+
+```bash
+npm run dev -- --host
+```
+
+O terminal mostra uma linha `Network: http://192.168.x.x:4321`. Digite esse endereço no navegador do celular. Se o Windows perguntar sobre o firewall, permita o acesso em **redes privadas**.
+
+**Conferência final** (é exatamente o que vai para o ar):
+
+```bash
+npm run build      # confere erros de conteúdo e de código e gera a pasta dist/
+npm run preview    # mostra a versão final em http://localhost:4321
+```
+
+Se o `npm run build` mostrar um erro, ele diz o arquivo e o campo com problema (por exemplo, um produto sem foto).
 
 Para ver cores, fontes, botões e ícones do site, abra a página interna **/guia-de-estilo**. Ela não aparece no menu nem no Google.
 
@@ -224,6 +243,7 @@ Com qualquer uma das duas, cada alteração enviada ao GitHub publica o site de 
 - [ ] Cores disponíveis das velas de 7 dias e palito
 - [ ] Texto do Sobre, em primeira pessoa, escrito pela Bia
 - [ ] Depoimentos reais, com autorização
+- [ ] Páginas ainda não criadas, que já têm link no menu e no rodapé: **Empresas e escolas** (`/empresas`) e **Política de privacidade** (`/privacidade`). Também falta a página **404** personalizada.
 
 ---
 

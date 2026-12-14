@@ -1,0 +1,153 @@
+---
+/** Contato. Dados em src/content/site.json → "contato", "redes" e "contatoPagina". */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divisor from '../components/Divisor.astro';
+import Icone from '../components/Icone.astro';
+import { site } from '../lib/conteudo';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { negocioLocal, trilhaJsonLd } from '../lib/schema-org';
+
+const { contato, redes, contatoPagina: c } = site;
+
+const jsonLd = [
+  {
+    ...negocioLocal(),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: `+${contato.whatsapp}`,
+      email: contato.email,
+      areaServed: 'BR',
+      availableLanguage: 'Portuguese',
+    },
+  },
+  trilhaJsonLd([
+    { nome: 'Início', href: '/' },
+    { nome: 'Contato', href: '/contato' },
+  ]),
+];
+
+const canais = [
+  {
+    icone: 'instagram' as const,
+    titulo: 'Instagram da Luianza',
+    detalhe: `@${redes.instagram.usuario}`,
+    texto: 'Novidades, velas e bastidores.',
+    href: redes.instagram.url,
+    externo: true,
+  },
+  {
+    icone: 'instagram' as const,
+    titulo: 'Instagram do Luianza Connect',
+    detalhe: `@${redes.instagramConnect.usuario}`,
+    texto: 'Datas, temas e convidadas dos encontros.',
+    href: redes.instagramConnect.url,
+    externo: true,
+  },
+  {
+    icone: 'email' as const,
+    titulo: 'E-mail',
+    detalhe: contato.email,
+    texto: 'Para orçamentos, parcerias e assuntos com mais detalhes.',
+    href: `mailto:${contato.email}`,
+    externo: false,
+  },
+];
+---
+
+<BaseLayout titulo={c.seo.titulo} descricao={c.seo.descricao} jsonLd={jsonLd}>
+  <section class="relative overflow-hidden bg-areia/50" aria-labelledby="titulo-contato">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-40 left-1/2 size-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.75),transparent)]"
+    >
+    </div>
+    <div class="container-site relative pb-16 pt-14 text-center sm:pt-20">
+      <p class="rotulo">{c.rotulo}</p>
+      <h1 id="titulo-contato" class="mt-4 text-5xl sm:text-6xl">{c.titulo}</h1>
+      <Divisor class="mt-6" />
+      <p class="mx-auto mt-6 max-w-xl text-lg text-grafite-suave">{c.texto}</p>
+
+      <!-- WhatsApp em destaque -->
+      <a
+        href={linkWhatsApp()}
+        target="_blank"
+        rel="noopener"
+        class="group mx-auto mt-10 flex max-w-md items-center gap-5 rounded-3xl bg-bronze p-6 text-left text-creme no-underline shadow-suave transition duration-300 hover:bg-bronze-escuro hover:text-creme hover:shadow-chama sm:p-7"
+      >
+        <span class="grid size-14 shrink-0 place-items-center rounded-full bg-creme/15">
+          <Icone nome="whatsapp" class="size-7" />
+        </span>
+        <span class="flex-1">
+          <span class="block text-sm uppercase tracking-[0.2em] text-ouro-claro">WhatsApp</span>
+          <span class="mt-1 block font-serif text-3xl [font-variant-numeric:lining-nums]">{contato.whatsappExibicao}</span>
+          <span class="mt-1 block text-sm text-creme/85">{contato.horario}</span>
+        </span>
+        <Icone nome="seta" class="size-5 transition-transform motion-safe:group-hover:translate-x-1" />
+        <span class="sr-only">(abre o WhatsApp em nova aba)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Mensagens prontas -->
+  <section class="container-site py-16 sm:py-20" aria-labelledby="titulo-atalhos">
+    <h2 id="titulo-atalhos" class="text-center text-3xl sm:text-4xl">{c.atalhos.titulo}</h2>
+    <ul class="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
+      {
+        c.atalhos.itens.map((a) => (
+          <li>
+            <a
+              href={linkWhatsApp(a.mensagem)}
+              target="_blank"
+              rel="noopener"
+              class="flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-linha bg-creme px-5 py-4 text-grafite no-underline transition duration-300 hover:border-ouro hover:text-bronze hover:shadow-chama"
+            >
+              <span class="flex items-center gap-3">
+                <Icone nome="whatsapp" class="size-5 shrink-0 text-cobre" />
+                {a.rotulo}
+              </span>
+              <Icone nome="seta" class="size-4 shrink-0 text-cobre" />
+              <span class="sr-only">(abre o WhatsApp com a mensagem pronta, em nova aba)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Outros canais e região -->
+  <section class="container-site pb-8" aria-labelledby="titulo-canais">
+    <h2 id="titulo-canais" class="sr-only">Outros canais</h2>
+    <ul class="grid gap-6 md:grid-cols-3">
+      {
+        canais.map((canal) => (
+          <li class="cartao relative flex flex-col bg-creme p-7 transition-shadow duration-300 hover:shadow-chama">
+            <span class="grid size-12 place-items-center rounded-full bg-areia text-cobre">
+              <Icone nome={canal.icone} class="size-6" />
+            </span>
+            <h3 class="mt-5 text-2xl">{canal.titulo}</h3>
+            <p class="mt-2 text-grafite-suave">{canal.texto}</p>
+            <a
+              href={canal.href}
+              {...(canal.externo ? { target: '_blank', rel: 'noopener' } : {})}
+              class="mt-4 break-all font-medium after:absolute after:inset-0 after:content-['']"
+            >
+              {canal.detalhe}
+              {canal.externo && <span class="sr-only"> (abre em nova aba)</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-linha bg-areia/50 p-7 text-center sm:flex-row sm:text-left">
+      <span class="grid size-12 shrink-0 place-items-center rounded-full bg-creme text-cobre">
+        <Icone nome="local" class="size-6" />
+      </span>
+      <div>
+        <h3 class="text-2xl">Região de atendimento</h3>
+        <p class="mt-1 text-grafite-suave">{contato.regiao}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -127,6 +127,11 @@
     }
   },
   "sobre": {
+    "seo": {
+      "titulo": "Sobre a Luianza e a Bia",
+      "descricao": "Conheça a Bia e a história da Luianza: velas, bem-estar e intenção, em São Paulo, para pessoas de todas as crenças."
+    },
+    "rotulo": "Sobre",
     "titulo": "Oi, eu sou a Bia.",
     "subtitulo": "Fundadora da Luianza",
     "paragrafos": [
@@ -134,6 +139,63 @@
       "Fale sobre o cuidado na fabricação das velas, sobre o desejo de acolher pessoas de todas as crenças e sobre o que você espera que cada cliente sinta ao acender uma vela Luianza.",
       "Conte também por que criou o Luianza Connect: um espaço para mulheres se encontrarem, conversarem e se cuidarem."
     ],
-    "assinatura": "Com carinho, Bia"
+    "assinatura": "Com carinho, Bia",
+    "imagem": "placeholders/retrato.jpg",
+    "alt": "Retrato da Bia, fundadora da Luianza",
+    "citacao": "Tudo começa com uma intenção.",
+    "valores": {
+      "titulo": "No que eu acredito",
+      "itens": [
+        {
+          "icone": "chama",
+          "titulo": "Intenção",
+          "texto": "Cada vela acesa é um pequeno ritual de cuidado: um momento para lembrar o que importa."
+        },
+        {
+          "icone": "coracao",
+          "titulo": "Acolhimento",
+          "texto": "Aqui cabem todas as pessoas e todas as crenças, com o mesmo carinho e o mesmo respeito."
+        },
+        {
+          "icone": "folha",
+          "titulo": "Cuidado",
+          "texto": "Das velas que fabricamos aos encontros do Connect, tudo é feito com atenção aos detalhes."
+        }
+      ]
+    },
+    "chamada": {
+      "titulo": "Vamos acender a sua intenção?",
+      "texto": "Conheça as velas, venha para um encontro do Connect ou mande uma mensagem. Vai ser um prazer te conhecer."
+    }
+  },
+  "contatoPagina": {
+    "seo": {
+      "titulo": "Contato",
+      "descricao": "Fale com a Luianza pelo WhatsApp, Instagram ou e-mail. Velas aromáticas, velas de 7 dias, artigos religiosos e encontros de bem-estar em São Paulo."
+    },
+    "rotulo": "Contato",
+    "titulo": "Vamos conversar?",
+    "texto": "O jeito mais rápido de falar com a gente é pelo WhatsApp. Também respondemos pelo Instagram e por e-mail.",
+    "atalhos": {
+      "titulo": "Já sabe o que precisa? Escolha uma mensagem pronta",
+      "itens": [
+        {
+          "rotulo": "Quero comprar uma vela",
+          "mensagem": "Olá, Luianza! Quero comprar uma vela. Pode me ajudar a escolher?"
+        },
+        {
+          "rotulo": "Quero participar do Luianza Connect",
+          "mensagem": "Olá! Quero saber como participar do próximo Luianza Connect."
+        },
+        {
+          "rotulo": "Orçamento para empresa ou escola",
+          "mensagem": "Olá, Luianza! Gostaria de um orçamento de kits de autocuidado ou de um encontro para a minha equipe."
+        },
+        {
+          "rotulo": "Procuro um item que não achei no site",
+          "mensagem": "Olá, Luianza! Estou procurando um item que não encontrei no site:"
+        }
+      ]
+    }
   }
 }

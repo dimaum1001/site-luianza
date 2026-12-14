@@ -1,0 +1,108 @@
+---
+/** Sobre: a Bia em primeira pessoa. Textos em src/content/site.json → "sobre". */
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divisor from '../components/Divisor.astro';
+import Icone from '../components/Icone.astro';
+import { site } from '../lib/conteudo';
+import { imagem } from '../lib/imagens';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { negocioLocal, trilhaJsonLd } from '../lib/schema-org';
+
+const s = site.sobre;
+const foto = imagem(s.imagem);
+---
+
+<BaseLayout
+  titulo={s.seo.titulo}
+  descricao={s.seo.descricao}
+  imagem={foto}
+  imagemAlt={s.alt}
+  jsonLd={[negocioLocal(), trilhaJsonLd([{ nome: 'Início', href: '/' }, { nome: 'Sobre', href: '/sobre' }])]}
+>
+  <!-- A Bia -->
+  <section class="relative overflow-hidden" aria-labelledby="titulo-sobre">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -left-40 top-20 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.7),transparent)]"
+    >
+    </div>
+    <div class="container-site relative grid gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-24">
+      <div class="relative mx-auto w-full max-w-sm lg:sticky lg:top-28 lg:max-w-none lg:self-start">
+        <div aria-hidden="true" class="absolute -inset-4 rounded-t-full rounded-b-[2.5rem] border border-ouro/70 sm:-inset-5"></div>
+        <div class="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] bg-areia shadow-suave">
+          <Picture
+            src={foto}
+            alt={s.alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 720, 960]}
+            sizes="(min-width: 1024px) 30rem, (min-width: 640px) 24rem, 90vw"
+            class="size-full object-cover"
+            layout="none"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <Icone nome="brilho" class="absolute -right-3 top-12 size-6 text-cobre sm:-right-7" />
+      </div>
+
+      <div class="lg:py-8">
+        <p class="rotulo">{s.rotulo}</p>
+        <h1 id="titulo-sobre" class="mt-4 text-5xl sm:text-6xl">
+          <span class="texto-luz">{s.titulo}</span>
+        </h1>
+        <p class="mt-3 font-serif text-2xl italic text-bronze">{s.subtitulo}</p>
+        <div class="mt-8 space-y-5 text-lg text-grafite-suave">
+          {s.paragrafos.map((p) => <p>{p}</p>)}
+        </div>
+        <p class="mt-8 font-serif text-3xl italic text-grafite">{s.assinatura}</p>
+        {
+          s.citacao && (
+            <figure class="mt-12 border-l-2 border-ouro pl-6">
+              <blockquote class="font-serif text-3xl leading-snug text-bronze sm:text-4xl">“{s.citacao}”</blockquote>
+            </figure>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="border-y border-linha/70 bg-areia/60 py-20 sm:py-28" aria-labelledby="titulo-valores">
+    <div class="container-site">
+      <h2 id="titulo-valores" class="text-center text-4xl sm:text-5xl">{s.valores.titulo}</h2>
+      <Divisor class="mt-6" />
+      <ul class="mt-14 grid gap-6 md:grid-cols-3">
+        {
+          s.valores.itens.map((v) => (
+            <li class="cartao bg-creme p-8 text-center">
+              <span class="mx-auto grid size-14 place-items-center rounded-full bg-areia text-cobre">
+                <Icone nome={v.icone} class="size-7" />
+              </span>
+              <h3 class="mt-5 text-3xl">{v.titulo}</h3>
+              <p class="mt-3 text-grafite-suave">{v.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chamada -->
+  <section class="py-20 sm:py-24" aria-labelledby="titulo-chamada-sobre">
+    <div class="container-site text-center">
+      <Icone nome="chama" class="mx-auto size-10 text-cobre" />
+      <h2 id="titulo-chamada-sobre" class="mt-4 text-4xl sm:text-5xl">{s.chamada.titulo}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-grafite-suave">{s.chamada.texto}</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/loja" class="btn btn-primario">Conhecer a loja <Icone nome="seta" class="size-4" /></a>
+        <a href="/connect" class="btn btn-secundario">Luianza Connect</a>
+        <a href={linkWhatsApp()} class="btn btn-secundario" target="_blank" rel="noopener">
+          <Icone nome="whatsapp" />
+          Falar no WhatsApp
+          <span class="sr-only">(pelo WhatsApp, abre em nova aba)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

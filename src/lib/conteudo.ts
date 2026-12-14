@@ -82,10 +82,32 @@ const siteSchema = z.object({
     }),
   }),
   sobre: z.object({
+    seo: z.object({ titulo: z.string(), descricao: z.string() }),
+    rotulo: z.string(),
     titulo: z.string(),
     subtitulo: z.string(),
     paragrafos: z.array(z.string()).min(1),
     assinatura: z.string(),
+    imagem: z.string(),
+    alt: z.string(),
+    citacao: z.string().optional(),
+    valores: z.object({
+      titulo: z.string(),
+      itens: z.array(
+        z.object({ icone: z.enum(['chama', 'coracao', 'folha', 'brilho']), titulo: z.string(), texto: z.string() }),
+      ),
+    }),
+    chamada: z.object({ titulo: z.string(), texto: z.string() }),
+  }),
+  contatoPagina: z.object({
+    seo: z.object({ titulo: z.string(), descricao: z.string() }),
+    rotulo: z.string(),
+    titulo: z.string(),
+    texto: z.string(),
+    atalhos: z.object({
+      titulo: z.string(),
+      itens: z.array(z.object({ rotulo: z.string(), mensagem: z.string() })),
+    }),
   }),
 });
 
