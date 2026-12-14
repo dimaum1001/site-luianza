@@ -7,6 +7,8 @@ import siteJson from '../content/site.json';
 import taxonomiaJson from '../content/taxonomia.json';
 import connectJson from '../content/connect.json';
 import lojaJson from '../content/loja.json';
+import velasJson from '../content/velas-luianza.json';
+import espiritualidadeJson from '../content/espiritualidade.json';
 import { CATEGORIAS, INTENCOES, TRADICOES } from './taxonomia';
 
 const perfil = z.object({ usuario: z.string(), url: z.url() });
@@ -109,7 +111,7 @@ const connectSchema = z.object({
   }),
   pilares: z.object({
     titulo: z.string(),
-    itens: z.array(texto.extend({ icone: z.enum(['maos', 'folha', 'chama', 'brilho', 'pessoas']) })),
+    itens: z.array(texto.extend({ icone: z.enum(['coracao', 'folha', 'chama', 'brilho', 'pessoas', 'pessoa']) })),
   }),
   comoFunciona: z.object({ rotulo: z.string(), titulo: z.string(), passos: z.array(texto) }),
   proximo: z.object({ rotulo: z.string(), titulo: z.string(), semEncontro: z.string(), outros: z.string() }),
@@ -151,6 +153,35 @@ const lojaSchema = z.object({
   }),
 });
 
+const seoSchema = z.object({ titulo: z.string(), descricao: z.string() });
+
+const velasSchema = z.object({
+  seo: seoSchema,
+  abertura: z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string(), imagem: z.string(), alt: z.string() }),
+  historia: z.object({
+    rotulo: z.string(),
+    titulo: z.string(),
+    paragrafos: z.array(z.string()).min(1),
+    imagem: z.string(),
+    alt: z.string(),
+  }),
+  processo: z.object({ titulo: z.string(), passos: z.array(texto) }),
+  produtos: z.object({ rotulo: z.string(), titulo: z.string(), botaoDetalhes: z.string() }),
+  cores: z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string() }),
+  cuidados: z.object({ titulo: z.string(), itens: z.array(z.string()) }),
+  quantidade: z.object({ titulo: z.string(), texto: z.string(), botao: z.string(), mensagem: z.string() }),
+});
+
+const espiritualidadeSchema = z.object({
+  seo: seoSchema,
+  rotulo: z.string(),
+  titulo: z.string(),
+  texto: z.string(),
+  boasVindas: z.object({ titulo: z.string(), paragrafos: z.array(z.string()).min(1) }),
+  velas: z.object({ titulo: z.string(), texto: z.string(), botao: z.string() }),
+  encomenda: z.object({ titulo: z.string(), texto: z.string(), botao: z.string(), mensagem: z.string() }),
+});
+
 function validar<T>(nome: string, schema: z.ZodType<T>, dados: unknown): T {
   const resultado = schema.safeParse(dados);
   if (!resultado.success) {
@@ -163,4 +194,6 @@ export const site = validar('site.json', siteSchema, siteJson);
 export const taxonomia = validar('taxonomia.json', taxonomiaSchema, taxonomiaJson);
 export const connect = validar('connect.json', connectSchema, connectJson);
 export const loja = validar('loja.json', lojaSchema, lojaJson);
+export const velasLuianza = validar('velas-luianza.json', velasSchema, velasJson);
+export const espiritualidade = validar('espiritualidade.json', espiritualidadeSchema, espiritualidadeJson);
 export type Site = typeof site;

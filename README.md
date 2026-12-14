@@ -104,6 +104,11 @@ O botão **"Quero este"** abre o WhatsApp com uma mensagem pronta com o nome do 
 
 Os textos fixos da loja (título, filtros, botão, aviso de entrega) ficam em `src/content/loja.json`.
 
+**Outras páginas com produtos:**
+
+- **Velas Luianza** (`/velas-luianza`): textos em `src/content/velas-luianza.json` (história, como fazemos, cuidados e compras em quantidade). Os produtos e a cartela de cores vêm automaticamente dos produtos com `categoria: velas-luianza`.
+- **Espiritualidade** (`/espiritualidade`): o texto de boas-vindas fica em `src/content/espiritualidade.json`. O catálogo mostra os produtos com `categoria: espiritualidade`, com o filtro opcional por tradição, e também as Velas Luianza.
+
 > **Linguagem:** nunca prometa cura, milagre, dinheiro ou amor. Prefira frases como "um momento para a sua intenção".
 
 ---

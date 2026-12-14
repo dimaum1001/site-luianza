@@ -1,0 +1,243 @@
+---
+/**
+ * Velas Luianza (fabricação própria). Textos em src/content/velas-luianza.json;
+ * os produtos são os da categoria "velas-luianza" em src/content/products/.
+ */
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import Icone from '../components/Icone.astro';
+import { velasLuianza as v } from '../lib/conteudo';
+import { imagem } from '../lib/imagens';
+import { getProdutos } from '../lib/catalogo';
+import { formatarPreco } from '../lib/formato';
+import { linkWhatsApp, mensagemProduto } from '../lib/whatsapp';
+import { negocioLocal, trilhaJsonLd } from '../lib/schema-org';
+import { SITE_URL } from '../config';
+
+const produtos = (await getProdutos()).filter((p) => p.data.categoria === 'velas-luianza');
+
+// Cartela: todas as cores das Velas Luianza, sem repetir
+const cores = [
+  ...new Map(produtos.flatMap((p) => p.data.cores).map((c) => [c.nome.toLowerCase(), c])).values(),
+];
+
+const imagemAbertura = imagem(v.abertura.imagem);
+const trilha = [
+  { nome: 'Início', href: '/' },
+  { nome: 'Velas Luianza', href: '/velas-luianza' },
+];
+---
+
+<BaseLayout
+  titulo={v.seo.titulo}
+  descricao={v.seo.descricao}
+  imagem={imagemAbertura}
+  imagemAlt={v.abertura.alt}
+  jsonLd={[negocioLocal(), trilhaJsonLd(trilha)]}
+>
+  <!-- Abertura -->
+  <section class="relative overflow-hidden" aria-labelledby="titulo-velas">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-48 right-0 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.75),transparent)]"
+    >
+    </div>
+    <div class="container-site relative grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
+      <div class="text-center lg:text-left">
+        <p class="rotulo">{v.abertura.rotulo}</p>
+        <h1 id="titulo-velas" class="mt-5 text-6xl sm:text-7xl lg:text-[5.25rem]">
+          <span class="texto-luz">{v.abertura.titulo}</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-lg text-lg text-grafite-suave lg:mx-0">{v.abertura.texto}</p>
+        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <a href="#nossas-velas" class="btn btn-primario">
+            Ver as velas <Icone nome="seta" class="size-4 rotate-90" />
+          </a>
+          <a href="#cores" class="btn btn-secundario">Ver as cores</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:max-w-md">
+        <div aria-hidden="true" class="absolute -inset-4 rounded-t-full rounded-b-[2.5rem] border border-ouro/70 sm:-inset-5"></div>
+        <div class="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] bg-areia shadow-suave">
+          <Picture
+            src={imagemAbertura}
+            alt={v.abertura.alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 720, 960]}
+            sizes="(min-width: 1024px) 28rem, (min-width: 640px) 24rem, 18rem"
+            class="size-full object-cover"
+            layout="none"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- História -->
+  <section class="border-y border-linha/70 bg-areia/60 py-20 sm:py-28" aria-labelledby="titulo-historia">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div class="order-2 aspect-[3/2] overflow-hidden rounded-3xl bg-areia shadow-suave lg:order-1">
+        <Picture
+          src={imagem(v.historia.imagem)}
+          alt={v.historia.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 34rem, 100vw"
+          class="size-full object-cover"
+          layout="none"
+        />
+      </div>
+      <div class="order-1 lg:order-2">
+        <TituloSecao id="titulo-historia" rotulo={v.historia.rotulo} titulo={v.historia.titulo} alinhamento="esquerda" />
+        <div class="mt-6 space-y-4 text-lg text-grafite-suave">
+          {v.historia.paragrafos.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="container-site mt-20">
+      <h3 class="text-center text-3xl sm:text-4xl">{v.processo.titulo}</h3>
+      <ol class="mx-auto mt-10 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          v.processo.passos.map((p, i) => (
+            <li class="text-center lg:text-left">
+              <span class="font-serif text-5xl leading-none text-cobre" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h4 class="mt-3 text-2xl">{p.titulo}</h4>
+              <p class="mt-2 text-grafite-suave">{p.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="nossas-velas" class="scroll-mt-24 py-20 sm:py-28" aria-labelledby="titulo-produtos">
+    <div class="container-site">
+      <TituloSecao id="titulo-produtos" rotulo={v.produtos.rotulo} titulo={v.produtos.titulo} />
+      <ul class="mt-14 grid gap-8 lg:grid-cols-2">
+        {
+          produtos.map((p) => {
+            const d = p.data;
+            const foto = d.fotos[0]!;
+            const url = new URL(`/loja/${p.id}`, SITE_URL).href;
+            return (
+              <li class="cartao grid overflow-hidden bg-creme sm:grid-cols-[0.9fr_1.1fr]">
+                <div class="aspect-[4/5] bg-areia sm:aspect-auto">
+                  <Picture
+                    src={foto.src}
+                    alt={foto.alt}
+                    formats={['avif', 'webp']}
+                    widths={[360, 540, 720]}
+                    sizes="(min-width: 1024px) 15rem, (min-width: 640px) 40vw, 100vw"
+                    class="size-full object-cover"
+                    layout="none"
+                  />
+                </div>
+                <div class="flex flex-col p-7">
+                  <h3 class="text-3xl">{d.nome}</h3>
+                  {d.tamanho && <p class="rotulo mt-2">{d.tamanho}</p>}
+                  <p class="mt-3 text-grafite-suave">{d.resumo}</p>
+                  {d.cores.length > 0 && (
+                    <ul class="mt-5 flex flex-wrap gap-1.5" aria-label={`Cores de ${d.nome}`}>
+                      {d.cores.map((c) => (
+                        <li
+                          class="size-6 rounded-full border border-grafite/15"
+                          style={c.hex ? `background:${c.hex}` : undefined}
+                          title={c.nome}
+                        >
+                          <span class="sr-only">{c.nome}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="mt-5 font-serif text-2xl text-bronze">{formatarPreco(d.preco)}</p>
+                  <div class="mt-auto flex flex-col gap-2 pt-6 sm:flex-row sm:flex-wrap">
+                    <a
+                      href={linkWhatsApp(mensagemProduto(d.nome, { url, indisponivel: !d.disponivel }))}
+                      class="btn btn-primario min-h-11 px-5 text-sm"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <Icone nome="whatsapp" class="size-4" />
+                      Quero este
+                      <span class="sr-only">: {d.nome} (pelo WhatsApp, abre em nova aba)</span>
+                    </a>
+                    <a href={`/loja/${p.id}`} class="btn btn-secundario min-h-11 px-5 text-sm">
+                      {v.produtos.botaoDetalhes}
+                      <span class="sr-only">: {d.nome}</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cores -->
+  {
+    cores.length > 0 && (
+      <section id="cores" class="scroll-mt-24 bg-areia/60 py-20 sm:py-28" aria-labelledby="titulo-cores">
+        <div class="container-site">
+          <TituloSecao id="titulo-cores" rotulo={v.cores.rotulo} titulo={v.cores.titulo} texto={v.cores.texto} />
+          <ul class="mx-auto mt-12 grid max-w-4xl grid-cols-3 gap-6 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+            {cores.map((c) => (
+              <li class="flex flex-col items-center gap-3 text-center">
+                <span
+                  class="size-16 rounded-full border border-grafite/10 shadow-suave sm:size-[4.5rem]"
+                  style={c.hex ? `background:${c.hex}` : undefined}
+                  aria-hidden="true"
+                />
+                <span class="text-sm">{c.nome}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Cuidados e quantidade -->
+  <section class="py-20 sm:py-28">
+    <div class="container-site grid gap-8 lg:grid-cols-2">
+      <div class="cartao bg-creme p-8 sm:p-10" aria-labelledby="titulo-cuidados" role="region">
+        <Icone nome="chama" class="size-8 text-cobre" />
+        <h2 id="titulo-cuidados" class="mt-4 text-3xl sm:text-4xl">{v.cuidados.titulo}</h2>
+        <ul class="mt-6 space-y-3">
+          {
+            v.cuidados.itens.map((item) => (
+              <li class="flex gap-3 text-grafite-suave">
+                <Icone nome="check" class="mt-1 size-5 shrink-0 text-cobre" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="relative flex flex-col justify-center overflow-hidden rounded-2xl bg-bronze-escuro p-8 text-creme sm:p-10" aria-labelledby="titulo-quantidade" role="region">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(227_181_124/0.35),transparent)]"
+        >
+        </div>
+        <h2 id="titulo-quantidade" class="relative text-3xl text-creme sm:text-4xl">{v.quantidade.titulo}</h2>
+        <p class="relative mt-4 text-lg text-creme/85">{v.quantidade.texto}</p>
+        <div class="relative mt-8">
+          <a href={linkWhatsApp(v.quantidade.mensagem)} class="btn btn-claro" target="_blank" rel="noopener">
+            <Icone nome="whatsapp" />
+            {v.quantidade.botao}
+            <span class="sr-only">(pelo WhatsApp, abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

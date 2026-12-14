@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "titulo": "Velas Luianza: velas de 7 dias e velas palito de fabricação própria",
+    "descricao": "Velas de 7 dias (250 g) e velas palito em várias cores, feitas pela Luianza em São Paulo. Para a sua casa, a sua fé e os seus momentos de intenção."
+  },
+  "abertura": {
+    "rotulo": "Fabricação própria",
+    "titulo": "Velas Luianza",
+    "texto": "Velas de 7 dias e velas palito feitas por nós, em São Paulo, com cuidado em cada etapa. Para acompanhar a sua prece, o seu agradecimento ou o seu momento de silêncio.",
+    "imagem": "placeholders/produto-noite.jpg",
+    "alt": "Vela de 7 dias Luianza acesa em ambiente de luz suave"
+  },
+  "historia": {
+    "rotulo": "Nossa história",
+    "titulo": "Feitas com as nossas mãos",
+    "paragrafos": [
+      "Texto provisório: conte aqui como começou a fabricação das Velas Luianza. Por que vocês decidiram fazer as próprias velas, e o que torna cada uma diferente?",
+      "Fale sobre o cuidado com a cera, o pavio e as cores, e sobre a ideia de que cada vela acompanha uma intenção, seja ela qual for."
+    ],
+    "imagem": "placeholders/ambiente.jpg",
+    "alt": "Bancada com velas sendo preparadas"
+  },
+  "processo": {
+    "titulo": "Como fazemos",
+    "passos": [
+      { "titulo": "Cera selecionada", "texto": "Texto provisório: conte qual cera vocês usam e por quê." },
+      { "titulo": "Pavio centralizado", "texto": "Para uma chama estável e uma queima por igual até o fim." },
+      { "titulo": "Cores com cuidado", "texto": "Cada cor é preparada para ficar uniforme do topo à base." },
+      { "titulo": "Conferida uma a uma", "texto": "Antes de chegar até você, cada vela passa pela nossa conferência." }
+    ]
+  },
+  "produtos": {
+    "rotulo": "Nossas velas",
+    "titulo": "Escolha a sua",
+    "botaoDetalhes": "Ver detalhes"
+  },
+  "cores": {
+    "rotulo": "Cartela",
+    "titulo": "Cores disponíveis",
+    "texto": "Escolha a cor que tem significado para você. A disponibilidade pode variar: confirme pelo WhatsApp."
+  },
+  "cuidados": {
+    "titulo": "Cuidados ao acender",
+    "itens": [
+      "Acenda sobre uma superfície firme, plana e que não pegue fogo.",
+      "Mantenha longe de cortinas, papéis e objetos que possam pegar fogo.",
+      "Deixe fora do alcance de crianças e animais.",
+      "Nunca deixe a vela acesa sem ninguém por perto.",
+      "Proteja do vento para a chama queimar por igual."
+    ]
+  },
+  "quantidade": {
+    "titulo": "Compras em quantidade",
+    "texto": "Precisa de várias velas para um evento, para a sua casa de oração ou para revenda? Fale com a gente e montamos um orçamento.",
+    "botao": "Pedir orçamento",
+    "mensagem": "Olá, Luianza! Gostaria de um orçamento de Velas Luianza em quantidade."
+  }
+}

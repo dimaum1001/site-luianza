@@ -1,0 +1,28 @@
+{
+  "seo": {
+    "titulo": "Espiritualidade: artigos religiosos em São Paulo para todas as fés",
+    "descricao": "Velas de 7 dias, incensos, ervas, imagens e itens para quem tem fé, de qualquer tradição. Artigos religiosos com respeito e cuidado, em São Paulo."
+  },
+  "rotulo": "Espiritualidade",
+  "titulo": "Aqui cabem todas as crenças",
+  "texto": "Velas, incensos, ervas, imagens e itens para quem tem fé, de qualquer tradição.",
+  "boasVindas": {
+    "titulo": "Seja bem-vinda, seja bem-vindo",
+    "paragrafos": [
+      "Na Luianza, acreditamos que a fé é algo muito pessoal. Por isso, este espaço é para todas as pessoas: católicas, evangélicas, espíritas, umbandistas, candomblecistas, de religiões esotéricas, de outras tradições ou sem religião.",
+      "Cada item é tratado com o mesmo cuidado e o mesmo respeito. Quando faz sentido, indicamos a tradição a que ele pertence. Os itens \"Para todas as fés\" podem acompanhar qualquer caminho.",
+      "Se você procura algo que não está aqui, fale com a gente. Trabalhamos também sob encomenda."
+    ]
+  },
+  "velas": {
+    "titulo": "Velas Luianza para o seu momento de fé",
+    "texto": "Nossas velas de 7 dias e velas palito, de fabricação própria, em várias cores.",
+    "botao": "Conhecer as Velas Luianza"
+  },
+  "encomenda": {
+    "titulo": "Não encontrou o que procura?",
+    "texto": "Conte qual item você procura. Verificamos a disponibilidade e trazemos sob encomenda.",
+    "botao": "Pedir pelo WhatsApp",
+    "mensagem": "Olá, Luianza! Estou procurando um item de espiritualidade que não encontrei no site:"
+  }
+}

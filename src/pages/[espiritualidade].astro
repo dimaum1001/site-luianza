@@ -1,0 +1,82 @@
+---
+/**
+ * Página Espiritualidade (/espiritualidade).
+ *
+ * Fica numa rota dinâmica só para que a chave SHOW_SPIRITUALITY_SECTION (src/config.ts)
+ * consiga desligá-la: com `false`, a página não é gerada e o conteúdo continua salvo.
+ * Textos em src/content/espiritualidade.json; produtos da categoria "espiritualidade".
+ */
+import type { GetStaticPaths } from 'astro';
+import CatalogoLayout from '../layouts/CatalogoLayout.astro';
+import GradeProdutos from '../components/GradeProdutos.astro';
+import Icone from '../components/Icone.astro';
+import { getProdutos } from '../lib/catalogo';
+import { espiritualidade as e } from '../lib/conteudo';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { SHOW_SPIRITUALITY_SECTION } from '../config';
+
+export const getStaticPaths = (() =>
+  SHOW_SPIRITUALITY_SECTION ? [{ params: { espiritualidade: 'espiritualidade' } }] : []) satisfies GetStaticPaths;
+
+const todos = await getProdutos();
+const produtos = todos.filter((p) => p.data.categoria === 'espiritualidade');
+const velas = todos.filter((p) => p.data.categoria === 'velas-luianza');
+---
+
+<CatalogoLayout
+  seo={{ titulo: e.seo.titulo, descricao: e.seo.descricao }}
+  rotulo={e.rotulo}
+  titulo={e.titulo}
+  texto={e.texto}
+  produtos={produtos}
+  categoria="espiritualidade"
+  trilha={[
+    { nome: 'Início', href: '/' },
+    { nome: 'Loja', href: '/loja' },
+    { nome: 'Espiritualidade', href: '/espiritualidade' },
+  ]}
+>
+  <!-- Boas-vindas, antes do catálogo -->
+  <div slot="antes" class="mx-auto mb-16 max-w-3xl text-center">
+    <Icone nome="coracao" class="mx-auto size-9 text-cobre" />
+    <h2 class="mt-4 text-3xl sm:text-4xl">{e.boasVindas.titulo}</h2>
+    <div class="mt-6 space-y-4 text-lg text-grafite-suave">
+      {e.boasVindas.paragrafos.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+
+  <!-- Velas Luianza -->
+  {
+    velas.length > 0 && (
+      <section class="mt-24 border-t border-linha pt-16" aria-labelledby="titulo-velas-fe">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 id="titulo-velas-fe" class="text-3xl sm:text-4xl">
+            {e.velas.titulo}
+          </h2>
+          <p class="mt-4 text-lg text-grafite-suave">{e.velas.texto}</p>
+        </div>
+        <div class="mt-10">
+          <GradeProdutos produtos={velas} rotulo={e.velas.titulo} filtroTradicao={false} />
+        </div>
+        <p class="mt-8 text-center">
+          <a href="/velas-luianza" class="inline-flex items-center gap-2">
+            {e.velas.botao} <Icone nome="seta" class="size-4" />
+          </a>
+        </p>
+      </section>
+    )
+  }
+
+  <!-- Encomenda -->
+  <section class="mt-24" aria-labelledby="titulo-encomenda">
+    <div class="cartao mx-auto max-w-2xl bg-areia/60 p-8 text-center sm:p-10">
+      <h2 id="titulo-encomenda" class="text-3xl">{e.encomenda.titulo}</h2>
+      <p class="mt-3 text-grafite-suave">{e.encomenda.texto}</p>
+      <a href={linkWhatsApp(e.encomenda.mensagem)} class="btn btn-primario mt-6" target="_blank" rel="noopener">
+        <Icone nome="whatsapp" />
+        {e.encomenda.botao}
+        <span class="sr-only">(abre em nova aba)</span>
+      </a>
+    </div>
+  </section>
+</CatalogoLayout>
