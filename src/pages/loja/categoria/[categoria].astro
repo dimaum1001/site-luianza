@@ -1,0 +1,34 @@
+---
+/**
+ * Listagem por categoria. Espiritualidade não é gerada aqui: ela tem página própria
+ * (/espiritualidade), com o texto de boas-vindas.
+ */
+import type { GetStaticPaths } from 'astro';
+import CatalogoLayout from '../../../layouts/CatalogoLayout.astro';
+import { getProdutos } from '../../../lib/catalogo';
+import { taxonomia } from '../../../lib/conteudo';
+import { CATEGORIAS_VISIVEIS, type Categoria } from '../../../lib/taxonomia';
+
+export const getStaticPaths = (() =>
+  CATEGORIAS_VISIVEIS.filter((c) => c !== 'espiritualidade').map((categoria) => ({
+    params: { categoria },
+  }))) satisfies GetStaticPaths;
+
+const categoria = Astro.params.categoria as Categoria;
+const { nome, descricao } = taxonomia.categorias[categoria];
+const produtos = (await getProdutos()).filter((p) => p.data.categoria === categoria);
+---
+
+<CatalogoLayout
+  seo={{ titulo: `${nome} em São Paulo`, descricao: `${descricao} Luianza: acenda a sua intenção.` }}
+  rotulo="Categoria"
+  titulo={nome}
+  texto={descricao}
+  produtos={produtos}
+  categoria={categoria}
+  trilha={[
+    { nome: 'Início', href: '/' },
+    { nome: 'Loja', href: '/loja' },
+    { nome, href: `/loja/categoria/${categoria}` },
+  ]}
+/>

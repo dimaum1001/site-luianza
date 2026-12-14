@@ -1,0 +1,20 @@
+---
+import CatalogoLayout from '../../layouts/CatalogoLayout.astro';
+import { getProdutos } from '../../lib/catalogo';
+import { loja } from '../../lib/conteudo';
+
+const produtos = await getProdutos();
+---
+
+<CatalogoLayout
+  seo={{ titulo: loja.seo.titulo, descricao: loja.seo.descricao }}
+  rotulo={loja.rotulo}
+  titulo={loja.titulo}
+  texto={loja.texto}
+  produtos={produtos}
+  categoria="todos"
+  trilha={[
+    { nome: 'Início', href: '/' },
+    { nome: 'Loja', href: '/loja' },
+  ]}
+/>

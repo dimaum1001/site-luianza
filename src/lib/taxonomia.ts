@@ -26,3 +26,12 @@ export type Tradicao = (typeof TRADICOES)[number];
 export const CATEGORIAS_VISIVEIS: readonly Categoria[] = CATEGORIAS.filter(
   (c) => SHOW_SPIRITUALITY_SECTION || c !== 'espiritualidade',
 );
+
+/** Endereço da listagem de uma categoria. Espiritualidade tem página própria, com texto de boas-vindas. */
+export function hrefCategoria(c: Categoria): string {
+  return c === 'espiritualidade' ? '/espiritualidade' : `/loja/categoria/${c}`;
+}
+
+export function hrefIntencao(i: Intencao): string {
+  return `/loja/intencao/${i}`;
+}

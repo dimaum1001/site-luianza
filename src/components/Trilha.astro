@@ -1,0 +1,28 @@
+---
+/** Trilha de navegação ("você está aqui"). */
+interface Props {
+  itens: { nome: string; href: string }[];
+}
+const { itens } = Astro.props;
+---
+
+<nav aria-label="Você está aqui" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-grafite-suave">
+    {
+      itens.map((item, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true" class="text-ouro">/</span>}
+          {i === itens.length - 1 ? (
+            <span aria-current="page" class="text-grafite">
+              {item.nome}
+            </span>
+          ) : (
+            <a href={item.href} class="text-grafite-suave no-underline hover:text-bronze hover:underline">
+              {item.nome}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

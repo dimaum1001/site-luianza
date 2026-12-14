@@ -1,0 +1,69 @@
+---
+/**
+ * Navegação da loja: primeiro por intenção (principal), depois por categoria.
+ */
+import Icone from './Icone.astro';
+import { loja, taxonomia } from '../lib/conteudo';
+import { CATEGORIAS_VISIVEIS, INTENCOES, hrefCategoria, hrefIntencao, type Categoria, type Intencao } from '../lib/taxonomia';
+
+interface Props {
+  intencao?: Intencao;
+  /** 'todos' = página principal da loja */
+  categoria?: Categoria | 'todos';
+}
+const { intencao, categoria } = Astro.props;
+
+const categorias = [
+  { href: '/loja', nome: loja.navegacao.todos, ativo: categoria === 'todos' },
+  ...CATEGORIAS_VISIVEIS.map((c) => ({ href: hrefCategoria(c), nome: taxonomia.categorias[c].nome, ativo: categoria === c })),
+];
+---
+
+<div class="space-y-10">
+  <nav aria-labelledby="nav-intencoes">
+    <h2 id="nav-intencoes" class="rotulo text-center">{loja.navegacao.intencoes}</h2>
+    <ul class="mt-5 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+      {
+        INTENCOES.map((i) => {
+          const ativo = i === intencao;
+          return (
+            <li>
+              <a
+                href={hrefIntencao(i)}
+                aria-current={ativo ? 'page' : undefined}
+                class:list={[
+                  'btn min-h-11 border px-5 font-serif text-lg sm:px-6 sm:text-xl',
+                  ativo
+                    ? 'border-bronze bg-bronze text-creme hover:bg-bronze-escuro hover:text-creme'
+                    : 'border-linha bg-creme text-grafite hover:border-ouro hover:text-bronze',
+                ]}
+              >
+                <Icone nome="chama" class:list={['size-4', ativo ? 'text-ouro-claro' : 'text-cobre']} />
+                {taxonomia.intencoes[i].nome}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <nav aria-labelledby="nav-categorias">
+    <h2 id="nav-categorias" class="sr-only">{loja.navegacao.categorias}</h2>
+    <ul class="-mx-5 flex gap-1 overflow-x-auto border-b border-linha px-5 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:justify-center sm:px-0 sm:[mask-image:none]">
+      {
+        categorias.map((c) => (
+          <li class="shrink-0">
+            <a
+              href={c.href}
+              aria-current={c.ativo ? 'page' : undefined}
+              class="-mb-px flex min-h-12 items-center border-b-2 border-transparent px-4 text-[0.95rem] whitespace-nowrap text-grafite-suave no-underline transition-colors hover:text-bronze aria-[current=page]:border-cobre aria-[current=page]:text-bronze"
+            >
+              {c.nome}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>

@@ -92,7 +92,17 @@ ordem: 10                             # menor número aparece antes
 Texto completo do produto. Pode usar **negrito**, listas e parágrafos.
 ```
 
-O botão **"Quero este"** abre o WhatsApp com uma mensagem pronta que já inclui o nome do produto.
+O botão **"Quero este"** abre o WhatsApp com uma mensagem pronta com o nome do produto, o link da página e a cor escolhida (quando houver cores).
+
+**Páginas da loja geradas automaticamente:**
+
+- `/loja`: todos os produtos
+- `/loja/intencao/calma` (e as outras 6 intenções): produtos que têm aquela intenção em `intencoes`
+- `/loja/categoria/velas-aromaticas`, `/loja/categoria/velas-luianza` e `/loja/categoria/kits`
+- A categoria Espiritualidade é listada na página própria, `/espiritualidade`
+- `/loja/nome-do-arquivo`: a página de cada produto
+
+Os textos fixos da loja (título, filtros, botão, aviso de entrega) ficam em `src/content/loja.json`.
 
 > **Linguagem:** nunca prometa cura, milagre, dinheiro ou amor. Prefira frases como "um momento para a sua intenção".
 

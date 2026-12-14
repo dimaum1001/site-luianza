@@ -6,9 +6,16 @@ export function linkWhatsApp(mensagem: string = site.contato.mensagemWhatsapp): 
 }
 
 /** Mensagem do botão "Quero este" da página de produto. */
-export function mensagemProduto(nomeProduto: string, url?: string): string {
-  const linhas = [`Olá, Luianza! Tenho interesse neste produto: *${nomeProduto}*.`];
+export function mensagemProduto(
+  nomeProduto: string,
+  opcoes: { url?: string; cor?: string; indisponivel?: boolean } = {},
+): string {
+  const { url, cor, indisponivel } = opcoes;
+  const linhas = indisponivel
+    ? [`Olá, Luianza! Quero ser avisada quando este produto voltar: *${nomeProduto}*.`]
+    : [`Olá, Luianza! Tenho interesse neste produto: *${nomeProduto}*.`];
+  if (cor) linhas.push(`Cor: ${cor}`);
   if (url) linhas.push(url);
-  linhas.push('Pode me passar mais informações?');
+  if (!indisponivel) linhas.push('Pode me passar mais informações?');
   return linhas.join('\n');
 }

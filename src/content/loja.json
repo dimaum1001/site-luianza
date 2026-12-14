@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "titulo": "Loja: velas aromáticas, velas de 7 dias e artigos religiosos em São Paulo",
+    "descricao": "Escolha pela intenção: calma, proteção, gratidão, prosperidade, amor, recomeço ou devoção. Velas aromáticas, velas de 7 dias de fabricação própria, artigos religiosos e kits."
+  },
+  "rotulo": "Loja",
+  "titulo": "Qual é a sua intenção hoje?",
+  "texto": "Escolha a intenção que você quer acender e encontre a vela ou o item que acompanha esse momento. Para comprar, é só tocar em \"Quero este\" e falar com a gente pelo WhatsApp.",
+  "navegacao": {
+    "intencoes": "Escolha pela intenção",
+    "categorias": "Ou navegue por categoria",
+    "todos": "Todos"
+  },
+  "filtroTradicao": {
+    "rotulo": "Filtrar por tradição (opcional)",
+    "todas": "Mostrar tudo",
+    "ajuda": "Itens \"Para todas as fés\" aparecem em qualquer filtro."
+  },
+  "vazio": "Ainda não temos itens aqui, mas podemos ajudar a encontrar o que você procura.",
+  "produto": {
+    "botao": "Quero este",
+    "botaoIndisponivel": "Avise-me quando chegar",
+    "indisponivel": "Indisponível no momento",
+    "escolhaCor": "Escolha a cor",
+    "intencoes": "Intenções",
+    "tradicao": "Tradição",
+    "tamanho": "Tamanho",
+    "relacionados": "Para a mesma intenção",
+    "aviso": "Preços, cores e disponibilidade são confirmados pelo WhatsApp. Retirada ou entrega em São Paulo e região; consulte envio para outras cidades."
+  }
+}

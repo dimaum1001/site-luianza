@@ -4,7 +4,7 @@
  */
 import { SITE_URL } from '../config';
 import { site } from './conteudo';
-import type { Encontro } from './catalogo';
+import type { Encontro, Produto } from './catalogo';
 import { isoSaoPaulo } from './formato';
 import { CONVIDADA_PADRAO } from './encontros';
 
@@ -76,5 +76,46 @@ export function eventoJsonLd(e: Encontro, url = `${SITE_URL}/connect`) {
         }
       : {}),
     url,
+  };
+}
+
+/** Trilha de navegação (breadcrumb) para o Google. */
+export function trilhaJsonLd(itens: { nome: string; href: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: itens.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.nome,
+      item: new URL(item.href, SITE_URL).href,
+    })),
+  };
+}
+
+/** Dados estruturados de um produto. O preço só entra quando estiver preenchido. */
+export function produtoJsonLd(p: Produto, url: string, imagens: string[]) {
+  const d = p.data;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: d.nome,
+    description: d.resumo,
+    image: imagens,
+    url,
+    sku: p.id,
+    brand: { '@type': 'Brand', name: site.nome },
+    ...(d.preco
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url,
+            price: d.preco.toFixed(2),
+            priceCurrency: 'BRL',
+            availability: d.disponivel ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            seller: { '@id': ID_NEGOCIO },
+          },
+        }
+      : {}),
   };
 }

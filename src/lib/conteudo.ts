@@ -6,6 +6,7 @@ import { z } from 'astro/zod';
 import siteJson from '../content/site.json';
 import taxonomiaJson from '../content/taxonomia.json';
 import connectJson from '../content/connect.json';
+import lojaJson from '../content/loja.json';
 import { CATEGORIAS, INTENCOES, TRADICOES } from './taxonomia';
 
 const perfil = z.object({ usuario: z.string(), url: z.url() });
@@ -129,6 +130,27 @@ const connectSchema = z.object({
   aviso: z.string(),
 });
 
+const lojaSchema = z.object({
+  seo: z.object({ titulo: z.string(), descricao: z.string() }),
+  rotulo: z.string(),
+  titulo: z.string(),
+  texto: z.string(),
+  navegacao: z.object({ intencoes: z.string(), categorias: z.string(), todos: z.string() }),
+  filtroTradicao: z.object({ rotulo: z.string(), todas: z.string(), ajuda: z.string() }),
+  vazio: z.string(),
+  produto: z.object({
+    botao: z.string(),
+    botaoIndisponivel: z.string(),
+    indisponivel: z.string(),
+    escolhaCor: z.string(),
+    intencoes: z.string(),
+    tradicao: z.string(),
+    tamanho: z.string(),
+    relacionados: z.string(),
+    aviso: z.string(),
+  }),
+});
+
 function validar<T>(nome: string, schema: z.ZodType<T>, dados: unknown): T {
   const resultado = schema.safeParse(dados);
   if (!resultado.success) {
@@ -140,4 +162,5 @@ function validar<T>(nome: string, schema: z.ZodType<T>, dados: unknown): T {
 export const site = validar('site.json', siteSchema, siteJson);
 export const taxonomia = validar('taxonomia.json', taxonomiaSchema, taxonomiaJson);
 export const connect = validar('connect.json', connectSchema, connectJson);
+export const loja = validar('loja.json', lojaSchema, lojaJson);
 export type Site = typeof site;

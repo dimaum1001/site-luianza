@@ -1,0 +1,55 @@
+---
+/** Estrutura das listagens da loja (todas, por intenção, por categoria). */
+import BaseLayout from './BaseLayout.astro';
+import NavegacaoLoja from '../components/NavegacaoLoja.astro';
+import GradeProdutos from '../components/GradeProdutos.astro';
+import Divisor from '../components/Divisor.astro';
+import Trilha from '../components/Trilha.astro';
+import type { PropsSEO } from '../components/SEO.astro';
+import type { Produto } from '../lib/catalogo';
+import type { Categoria, Intencao } from '../lib/taxonomia';
+import { trilhaJsonLd } from '../lib/schema-org';
+
+interface Props {
+  seo: PropsSEO;
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  produtos: Produto[];
+  intencao?: Intencao;
+  categoria?: Categoria | 'todos';
+  trilha?: { nome: string; href: string }[];
+}
+
+const { seo, rotulo, titulo, texto, produtos, intencao, categoria, trilha } = Astro.props;
+const jsonLd = [...(seo.jsonLd ? [seo.jsonLd].flat() : []), ...(trilha ? [trilhaJsonLd(trilha)] : [])];
+---
+
+<BaseLayout {...seo} jsonLd={jsonLd}>
+  <section class="relative overflow-hidden border-b border-linha/70 bg-areia/50">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-40 left-1/2 size-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.7),transparent)]"
+    >
+    </div>
+    <div class="container-site relative pb-10 pt-8 sm:pt-10">
+      {trilha && <Trilha itens={trilha} />}
+      <div class="mx-auto mt-8 max-w-2xl text-center sm:mt-10">
+        <p class="rotulo">{rotulo}</p>
+        <h1 class="mt-4 text-5xl sm:text-6xl">{titulo}</h1>
+        <Divisor class="mt-6" />
+        <p class="mt-6 text-lg text-grafite-suave">{texto}</p>
+        <slot name="abertura" />
+      </div>
+      <div class="mt-12">
+        <NavegacaoLoja intencao={intencao} categoria={categoria} />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-14 sm:py-20" aria-label="Produtos">
+    <slot name="antes" />
+    <GradeProdutos produtos={produtos} rotulo={`Produtos: ${titulo}`} />
+    <slot />
+  </section>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import type { Produto } from '../lib/catalogo';
+import { taxonomia, loja } from '../lib/conteudo';
+import { formatarPreco } from '../lib/formato';
+
+interface Props {
+  produto: Produto;
+  /** Nível do título do card (h2 quando a lista não tem subtítulo). */
+  nivel?: 'h2' | 'h3';
+  /** Carrega a foto de imediato (para os primeiros cards da tela). */
+  prioridade?: boolean;
+}
+
+const { produto, nivel: Titulo = 'h3', prioridade = false } = Astro.props;
+const d = produto.data;
+const foto = d.fotos[0]!;
+---
+
+<article
+  class="group relative flex h-full flex-col"
+  data-produto
+  data-tradicao={d.tradicao ?? ''}
+>
+  <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-areia">
+    <Picture
+      src={foto.src}
+      alt={foto.alt}
+      formats={['avif', 'webp']}
+      widths={[280, 420, 560, 720]}
+      sizes="(min-width: 1024px) 17rem, (min-width: 640px) 33vw, 50vw"
+      class="size-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+      layout="none"
+      loading={prioridade ? 'eager' : 'lazy'}
+    />
+    {
+      !d.disponivel && (
+        <p class="absolute left-3 top-3 rounded-full bg-creme/95 px-3 py-1 text-xs font-medium text-grafite-suave">
+          {loja.produto.indisponivel}
+        </p>
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col pt-4">
+    <p class="rotulo text-[0.68rem]">{taxonomia.categorias[d.categoria].nome}</p>
+    <Titulo class="mt-1.5 text-2xl leading-tight">
+      <a href={`/loja/${produto.id}`} class="text-grafite no-underline after:absolute after:inset-0 after:content-[''] hover:text-bronze">
+        {d.nome}
+      </a>
+    </Titulo>
+    <p class="mt-1.5 line-clamp-2 text-[0.95rem] text-grafite-suave">{d.resumo}</p>
+    <p class="mt-auto pt-3 font-medium text-bronze">{formatarPreco(d.preco)}</p>
+  </div>
+</article>

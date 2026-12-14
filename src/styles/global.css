@@ -60,10 +60,6 @@
     text-wrap: balance;
   }
 
-  p {
-    text-wrap: pretty;
-  }
-
   a {
     @apply text-bronze underline decoration-ouro decoration-1 underline-offset-4 transition-colors;
   }

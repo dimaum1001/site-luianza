@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CatalogoLayout from '../../../layouts/CatalogoLayout.astro';
+import { getProdutos } from '../../../lib/catalogo';
+import { taxonomia } from '../../../lib/conteudo';
+import { INTENCOES, type Intencao } from '../../../lib/taxonomia';
+
+export const getStaticPaths = (() => INTENCOES.map((intencao) => ({ params: { intencao } }))) satisfies GetStaticPaths;
+
+const intencao = Astro.params.intencao as Intencao;
+const { nome, descricao } = taxonomia.intencoes[intencao];
+const produtos = (await getProdutos()).filter((p) => p.data.intencoes.includes(intencao));
+---
+
+<CatalogoLayout
+  seo={{
+    titulo: `${nome}: velas e itens para a sua intenção`,
+    descricao: `${descricao} Velas aromáticas, velas de 7 dias e itens selecionados pela Luianza, em São Paulo.`,
+  }}
+  rotulo="Intenção"
+  titulo={nome}
+  texto={descricao}
+  produtos={produtos}
+  intencao={intencao}
+  trilha={[
+    { nome: 'Início', href: '/' },
+    { nome: 'Loja', href: '/loja' },
+    { nome, href: `/loja/intencao/${intencao}` },
+  ]}
+/>
