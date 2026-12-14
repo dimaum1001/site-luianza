@@ -9,11 +9,11 @@ import TituloSecao from '../components/TituloSecao.astro';
 import Icone from '../components/Icone.astro';
 import { velasLuianza as v } from '../lib/conteudo';
 import { imagem } from '../lib/imagens';
-import { getProdutos } from '../lib/catalogo';
+import { getProdutos, statusProduto } from '../lib/catalogo';
 import { formatarPreco } from '../lib/formato';
 import { linkWhatsApp, mensagemProduto } from '../lib/whatsapp';
 import { negocioLocal, trilhaJsonLd } from '../lib/schema-org';
-import { SITE_URL } from '../config';
+import { SITE_URL, VELAS_LUIANZA_LANCADAS } from '../config';
 
 const produtos = (await getProdutos()).filter((p) => p.data.categoria === 'velas-luianza');
 
@@ -22,6 +22,7 @@ const cores = [
   ...new Map(produtos.flatMap((p) => p.data.cores).map((c) => [c.nome.toLowerCase(), c])).values(),
 ];
 
+const emBreve = !VELAS_LUIANZA_LANCADAS;
 const imagemAbertura = imagem(v.abertura.imagem);
 const trilha = [
   { nome: 'Início', href: '/' },
@@ -45,15 +46,25 @@ const trilha = [
     </div>
     <div class="container-site relative grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
       <div class="text-center lg:text-left">
-        <p class="rotulo">{v.abertura.rotulo}</p>
+        <p class="rotulo">{emBreve ? v.emBreve.rotulo : v.abertura.rotulo}</p>
         <h1 id="titulo-velas" class="mt-5 text-6xl sm:text-7xl lg:text-[5.25rem]">
           <span class="texto-luz">{v.abertura.titulo}</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-lg text-lg text-grafite-suave lg:mx-0">{v.abertura.texto}</p>
+        <p class="mx-auto mt-6 max-w-lg text-lg text-grafite-suave lg:mx-0">{emBreve ? v.emBreve.texto : v.abertura.texto}</p>
         <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-          <a href="#nossas-velas" class="btn btn-primario">
-            Ver as velas <Icone nome="seta" class="size-4 rotate-90" />
-          </a>
+          {
+            emBreve ? (
+              <a href={linkWhatsApp(v.emBreve.mensagem)} class="btn btn-primario" target="_blank" rel="noopener">
+                <Icone nome="whatsapp" />
+                {v.emBreve.botao}
+                <span class="sr-only">(pelo WhatsApp, abre em nova aba)</span>
+              </a>
+            ) : (
+              <a href="#nossas-velas" class="btn btn-primario">
+                Ver as velas <Icone nome="seta" class="size-4 rotate-90" />
+              </a>
+            )
+          }
           <a href="#cores" class="btn btn-secundario">Ver as cores</a>
         </div>
       </div>
@@ -126,6 +137,7 @@ const trilha = [
             const d = p.data;
             const foto = d.fotos[0]!;
             const url = new URL(`/loja/${p.id}`, SITE_URL).href;
+            const status = statusProduto(p);
             return (
               <li class="cartao grid overflow-hidden bg-creme sm:grid-cols-[0.9fr_1.1fr]">
                 <div class="aspect-[4/5] bg-areia sm:aspect-auto">
@@ -156,16 +168,18 @@ const trilha = [
                       ))}
                     </ul>
                   )}
-                  <p class="mt-5 font-serif text-2xl text-bronze">{formatarPreco(d.preco)}</p>
+                  <p class="mt-5 font-serif text-2xl text-bronze">{status === 'em-breve' ? 'Em breve' : formatarPreco(d.preco)}</p>
                   <div class="mt-auto flex flex-col gap-2 pt-6 sm:flex-row sm:flex-wrap">
                     <a
-                      href={linkWhatsApp(mensagemProduto(d.nome, { url, indisponivel: !d.disponivel }))}
+                      href={linkWhatsApp(
+                        mensagemProduto(d.nome, { url, indisponivel: status === 'indisponivel', emBreve: status === 'em-breve' }),
+                      )}
                       class="btn btn-primario min-h-11 px-5 text-sm"
                       target="_blank"
                       rel="noopener"
                     >
                       <Icone nome="whatsapp" class="size-4" />
-                      Quero este
+                      {status === 'em-breve' ? v.emBreve.botao : 'Quero este'}
                       <span class="sr-only">: {d.nome} (pelo WhatsApp, abre em nova aba)</span>
                     </a>
                     <a href={`/loja/${p.id}`} class="btn btn-secundario min-h-11 px-5 text-sm">

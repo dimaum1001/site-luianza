@@ -4,7 +4,7 @@
  */
 import { SITE_URL } from '../config';
 import { site } from './conteudo';
-import type { Encontro, Produto } from './catalogo';
+import type { Encontro, Produto, StatusProduto } from './catalogo';
 import { isoSaoPaulo } from './formato';
 import { CONVIDADA_PADRAO } from './encontros';
 
@@ -94,7 +94,7 @@ export function trilhaJsonLd(itens: { nome: string; href: string }[]) {
 }
 
 /** Dados estruturados de um produto. O preço só entra quando estiver preenchido. */
-export function produtoJsonLd(p: Produto, url: string, imagens: string[]) {
+export function produtoJsonLd(p: Produto, url: string, imagens: string[], status: StatusProduto = 'disponivel') {
   const d = p.data;
   return {
     '@context': 'https://schema.org',
@@ -105,14 +105,14 @@ export function produtoJsonLd(p: Produto, url: string, imagens: string[]) {
     url,
     sku: p.id,
     brand: { '@type': 'Brand', name: site.nome },
-    ...(d.preco
+    ...(d.preco && status !== 'em-breve'
       ? {
           offers: {
             '@type': 'Offer',
             url,
             price: d.preco.toFixed(2),
             priceCurrency: 'BRL',
-            availability: d.disponivel ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            availability: status === 'disponivel' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
             seller: { '@id': ID_NEGOCIO },
           },
         }

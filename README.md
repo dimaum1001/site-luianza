@@ -5,6 +5,8 @@ Feito com [Astro](https://astro.build) e [Tailwind CSS](https://tailwindcss.com)
 
 Endereço: **https://luianza.com.br**
 
+**Prioridade atual: o Luianza Connect.** O plano é começar pelos encontros e depois iniciar a fabricação das Velas Luianza. Por isso o Connect vem primeiro no menu e abre a Home, tem uma página própria de propósito (`/connect/proposito`) e as Velas Luianza aparecem como **Em breve** até a chave `VELAS_LUIANZA_LANCADAS` ser ligada (veja a seção 7).
+
 ---
 
 ## 1. Rodar no computador (conferir antes de publicar)
@@ -176,6 +178,22 @@ Descrição do encontro.
 ### Textos da página do Connect
 
 Ficam em `src/content/connect.json`: abertura, pilares, passo a passo, galeria de fotos, perguntas frequentes e aviso.
+
+- `propositoResumo`: o bloco "Por que o Connect existe", que aparece na Home e no `/connect` com o botão para a página do propósito.
+- `proposito`: todos os textos da página **`/connect/proposito`**. Ela tem, nesta ordem:
+  1. abertura com foto;
+  2. "Por que criamos o Connect";
+  3. objetivos (cada um com um ícone: `relogio`, `coracao`, `folha`, `pessoas`, `chama`, `brilho` ou `pessoa`);
+  4. para quem é;
+  5. o que o Connect é e o que não é;
+  6. compromissos;
+  7. "O primeiro passo da Luianza";
+  8. **uma palavra da Bia**;
+  9. chamada final.
+
+> Os textos do propósito são um rascunho para a Bia revisar. A "palavra da Bia" é um espaço reservado: substitua pelo texto dela, em primeira pessoa.
+
+Os textos do topo da Home (o Connect em destaque, o selo "O primeiro encontro é gratuito" e os botões) ficam em `src/content/site.json` → `home.hero`. A ordem dos cartões de "O que fazemos" segue a ordem de `home.frentes.itens`.
 A descrição de cada encontro (o texto abaixo do `---` no arquivo do encontro) aparece logo abaixo do card do próximo encontro.
 Se a convidada tiver `nome` e `bio` preenchidos, aparece também o bloco "Sobre a convidada".
 
@@ -209,6 +227,7 @@ O site converte as fotos sozinho para WebP/AVIF, gera tamanhos para celular e co
 | Chave | O que faz |
 |---|---|
 | `SHOW_SPIRITUALITY_SECTION` | `false` esconde a seção Espiritualidade do menu, da home e da loja, e tira a página do site e do sitemap. O conteúdo continua salvo. |
+| `VELAS_LUIANZA_LANCADAS` | `false` (agora): as Velas Luianza aparecem como **Em breve**, sem preço, e o botão do WhatsApp vira "Quero ser avisado(a)". Mude para `true` quando a fabricação começar e os produtos estiverem à venda. |
 | `QUOTE_FORM_MODE` | `'whatsapp'` ou `'email'`: para onde vai o pedido de orçamento de empresas e escolas. |
 | `ANALYTICS` | IDs do Google Analytics e do Meta Pixel. Vazio = nenhum rastreamento. Se preencher, o site mostra o aviso de cookies e só carrega a medição depois que a pessoa aceita. Atualize também a Política de privacidade. |
 
@@ -242,6 +261,7 @@ Com qualquer uma das duas, cada alteração enviada ao GitHub publica o site de 
 - [ ] Nomes, descrições, tamanhos e preços reais dos produtos (os atuais são exemplos)
 - [ ] Cores disponíveis das velas de 7 dias e palito
 - [ ] Texto do Sobre, em primeira pessoa, escrito pela Bia
+- [ ] Revisar os textos do propósito do Connect e escrever a "palavra da Bia" (`connect.json` → `proposito`)
 - [ ] Depoimentos reais, com autorização
 - [ ] Páginas ainda não criadas, que já têm link no menu e no rodapé: **Empresas e escolas** (`/empresas`) e **Política de privacidade** (`/privacidade`). Também falta a página **404** personalizada.
 

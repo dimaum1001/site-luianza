@@ -24,24 +24,40 @@
     }
   },
   "home": {
-    "hero": {
-      "rotulo": "Velas · Bem-estar · Intenção",
-      "titulo": "Acenda a sua intenção.",
-      "texto": "Velas feitas com cuidado para os seus momentos de pausa, de fé e de recomeço. E encontros para mulheres que querem se ouvir com mais carinho.",
-      "botaoPrincipal": "Conhecer a loja",
-      "botaoSecundario": "Falar no WhatsApp",
-      "imagem": "placeholders/ambiente.jpg",
-      "alt": "Vela acesa sobre uma mesa clara, com luz suave de fim de tarde"
+    "seo": {
+      "descricao": "Luianza Connect: encontros de acolhimento e bem-estar para mulheres em São Paulo, com uma profissional convidada a cada edição. O primeiro é gratuito. E velas feitas com intenção."
     },
-    "intencoes": {
-      "titulo": "Tudo começa com uma intenção",
-      "texto": "Calma para desacelerar, gratidão pelo que chegou, coragem para recomeçar. Escolha a sua e encontre a vela que acompanha esse momento."
+    "hero": {
+      "rotulo": "Luianza Connect",
+      "titulo": "Acenda a sua intenção.",
+      "texto": "Encontros de acolhimento e bem-estar para mulheres em São Paulo. A cada edição, uma profissional convidada conduz a conversa, e a gente se senta em roda para se ouvir com mais carinho.",
+      "selo": "O primeiro encontro é gratuito",
+      "botaoPrincipal": "Quero participar",
+      "botaoSecundario": "Conheça o propósito",
+      "imagem": "placeholders/evento.jpg",
+      "alt": "Mulheres reunidas em roda de conversa, com velas acesas ao centro"
+    },
+    "connect": {
+      "rotulo": "Luianza Connect",
+      "titulo": "Venha para o próximo encontro",
+      "texto": "Uma pausa no meio da rotina, em roda com outras mulheres. Escolha a data, faça a sua inscrição e venha como estiver.",
+      "semEncontro": "As próximas datas serão divulgadas em breve. Siga o Instagram do Luianza Connect para não perder.",
+      "aviso": "O Luianza Connect é um espaço de bem-estar e acolhimento. Não é terapia e não substitui acompanhamento profissional."
     },
     "frentes": {
       "rotulo": "O que fazemos",
       "titulo": "Uma luz para cada momento",
-      "texto": "Velas para a casa e para a fé, encontros para mulheres e cuidado para equipes.",
+      "texto": "Encontros para mulheres, velas para a casa e para a fé, e cuidado para equipes.",
       "itens": [
+        {
+          "chave": "connect",
+          "titulo": "Luianza Connect",
+          "texto": "Nosso primeiro passo: encontros de acolhimento para mulheres, com uma profissional convidada a cada edição.",
+          "botao": "Conhecer o Connect",
+          "link": "/connect",
+          "imagem": "placeholders/evento.jpg",
+          "alt": "Mulheres reunidas em roda de conversa"
+        },
         {
           "chave": "velas-aromaticas",
           "titulo": "Velas aromáticas",
@@ -50,15 +66,6 @@
           "link": "/loja/categoria/velas-aromaticas",
           "imagem": "placeholders/produto-luz.jpg",
           "alt": "Vela aromática em pote de vidro"
-        },
-        {
-          "chave": "velas-luianza",
-          "titulo": "Velas Luianza",
-          "texto": "Nossa fabricação própria: velas de 7 dias (250 g) e velas palito, em várias cores.",
-          "botao": "Conhecer as Velas Luianza",
-          "link": "/velas-luianza",
-          "imagem": "placeholders/produto-noite.jpg",
-          "alt": "Vela de 7 dias Luianza acesa"
         },
         {
           "chave": "espiritualidade",
@@ -70,15 +77,6 @@
           "alt": "Incenso e vela sobre uma mesa de madeira"
         },
         {
-          "chave": "connect",
-          "titulo": "Luianza Connect",
-          "texto": "Encontros de acolhimento e bem-estar para mulheres, com uma profissional convidada a cada edição.",
-          "botao": "Conhecer o Connect",
-          "link": "/connect",
-          "imagem": "placeholders/evento.jpg",
-          "alt": "Mulheres reunidas em roda de conversa"
-        },
-        {
           "chave": "empresas",
           "titulo": "Empresas e escolas",
           "texto": "Kits de autocuidado por encomenda e encontros para equipes.",
@@ -86,15 +84,21 @@
           "link": "/empresas",
           "imagem": "placeholders/empresas.jpg",
           "alt": "Caixas de presente com kits de autocuidado"
+        },
+        {
+          "chave": "velas-luianza",
+          "titulo": "Velas Luianza",
+          "texto": "Nossa fabricação própria, em preparo: velas de 7 dias (250 g) e velas palito, em várias cores.",
+          "botao": "Conhecer as Velas Luianza",
+          "link": "/velas-luianza",
+          "imagem": "placeholders/produto-noite.jpg",
+          "alt": "Vela de 7 dias Luianza acesa"
         }
       ]
     },
-    "connect": {
-      "rotulo": "Luianza Connect",
-      "titulo": "Um encontro para se ouvir com carinho",
-      "texto": "Encontros de acolhimento, bem-estar e autoconhecimento para mulheres. A cada edição, uma profissional convidada conduz a conversa. O primeiro encontro é gratuito.",
-      "semEncontro": "As próximas datas serão divulgadas em breve. Siga o Instagram do Luianza Connect para não perder.",
-      "aviso": "O Luianza Connect é um espaço de bem-estar e acolhimento. Não é terapia e não substitui acompanhamento profissional."
+    "intencoes": {
+      "titulo": "Tudo começa com uma intenção",
+      "texto": "Calma para desacelerar, gratidão pelo que chegou, coragem para recomeçar. Escolha a sua e encontre a vela que acompanha esse momento."
     },
     "depoimentos": {
       "titulo": "Quem já acendeu a sua intenção",

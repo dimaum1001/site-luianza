@@ -20,7 +20,9 @@
   "produto": {
     "botao": "Quero este",
     "botaoIndisponivel": "Avise-me quando chegar",
+    "botaoEmBreve": "Avise-me no lançamento",
     "indisponivel": "Indisponível no momento",
+    "emBreve": "Em breve",
     "escolhaCor": "Escolha a cor",
     "intencoes": "Intenções",
     "tradicao": "Tradição",

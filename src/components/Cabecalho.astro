@@ -22,6 +22,7 @@ const caminho = Astro.url.pathname;
                 aria-current={estaAtivo(item.href, caminho) ? 'page' : undefined}
                 class="relative text-[0.95rem] text-grafite no-underline transition-colors hover:text-bronze aria-[current=page]:text-bronze after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-center after:scale-x-0 after:bg-cobre after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
               >
+                {item.destaque && <Icone nome="brilho" class="-mt-0.5 mr-1 inline size-3 text-cobre" />}
                 {item.curto ?? item.rotulo}
               </a>
             </li>
@@ -65,9 +66,10 @@ const caminho = Astro.url.pathname;
             <a
               href={item.href}
               aria-current={estaAtivo(item.href, caminho) ? 'page' : undefined}
-              class="flex min-h-12 items-center border-b border-linha/50 font-serif text-2xl text-grafite no-underline aria-[current=page]:text-bronze"
+              class="flex min-h-12 items-center gap-2 border-b border-linha/50 font-serif text-2xl text-grafite no-underline aria-[current=page]:text-bronze"
             >
               {item.rotulo}
+              {item.destaque && <Icone nome="brilho" class="size-3.5 text-cobre" />}
             </a>
           </li>
         ))

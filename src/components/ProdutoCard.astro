@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import type { Produto } from '../lib/catalogo';
+import { statusProduto, type Produto } from '../lib/catalogo';
 import { taxonomia, loja } from '../lib/conteudo';
 import { formatarPreco } from '../lib/formato';
 
@@ -15,6 +15,8 @@ interface Props {
 const { produto, nivel: Titulo = 'h3', prioridade = false } = Astro.props;
 const d = produto.data;
 const foto = d.fotos[0]!;
+const status = statusProduto(produto);
+const selo = status === 'em-breve' ? loja.produto.emBreve : status === 'indisponivel' ? loja.produto.indisponivel : undefined;
 ---
 
 <article
@@ -34,9 +36,9 @@ const foto = d.fotos[0]!;
       loading={prioridade ? 'eager' : 'lazy'}
     />
     {
-      !d.disponivel && (
-        <p class="absolute left-3 top-3 rounded-full bg-creme/95 px-3 py-1 text-xs font-medium text-grafite-suave">
-          {loja.produto.indisponivel}
+      selo && (
+        <p class="absolute left-3 top-3 rounded-full bg-creme/95 px-3 py-1 text-xs font-medium text-bronze">
+          {selo}
         </p>
       )
     }
@@ -49,6 +51,6 @@ const foto = d.fotos[0]!;
       </a>
     </Titulo>
     <p class="mt-1.5 line-clamp-2 text-[0.95rem] text-grafite-suave">{d.resumo}</p>
-    <p class="mt-auto pt-3 font-medium text-bronze">{formatarPreco(d.preco)}</p>
+    <p class="mt-auto pt-3 font-medium text-bronze">{status === 'em-breve' ? loja.produto.emBreve : formatarPreco(d.preco)}</p>
   </div>
 </article>

@@ -11,6 +11,12 @@
     "imagem": "placeholders/evento.jpg",
     "alt": "Mulheres reunidas em roda de conversa em um ambiente acolhedor"
   },
+  "propositoResumo": {
+    "rotulo": "Nosso propósito",
+    "titulo": "Por que o Connect existe",
+    "texto": "Muitas mulheres passam os dias cuidando de tudo e de todos, e quase nunca de si. O Luianza Connect nasceu para ser uma pausa: um lugar para se encontrar com outras mulheres, ser ouvida sem julgamento e acender uma intenção para si mesma.",
+    "botao": "Conheça o nosso propósito"
+  },
   "pilares": {
     "titulo": "O que é o Connect",
     "itens": [
@@ -138,5 +144,105 @@
     "titulo": "Acompanhe o Connect",
     "texto": "Datas, temas e convidadas são divulgados primeiro no Instagram do Luianza Connect."
   },
-  "aviso": "O Luianza Connect é um espaço de bem-estar e acolhimento. Não é terapia e não substitui acompanhamento profissional."
+  "aviso": "O Luianza Connect é um espaço de bem-estar e acolhimento. Não é terapia e não substitui acompanhamento profissional.",
+  "proposito": {
+    "seo": {
+      "titulo": "O propósito do Luianza Connect",
+      "descricao": "Por que o Luianza Connect foi criado: encontros de acolhimento, escuta e bem-estar para mulheres em São Paulo, com respeito a todas as crenças."
+    },
+    "abertura": {
+      "rotulo": "Luianza Connect · Nosso propósito",
+      "titulo": "Um lugar para se encontrar e se reencontrar",
+      "texto": "O Luianza Connect foi criado para que mulheres tenham um tempo e um espaço só seus: para parar, conversar, ser ouvidas e sair com uma intenção acesa.",
+      "imagem": "placeholders/evento.jpg",
+      "alt": "Mulheres reunidas em roda de conversa, em um ambiente com luz suave"
+    },
+    "porque": {
+      "titulo": "Por que criamos o Connect",
+      "paragrafos": [
+        "A rotina é corrida. Trabalho, casa, família, contas, cobranças. No meio de tudo isso, muitas mulheres cuidam de todo mundo e deixam a si mesmas para depois. E esse depois quase nunca chega.",
+        "Também faltam lugares para conversar de verdade, sem pressa e sem julgamento. Lugares onde dá para dizer \"eu não estou bem\" ou \"eu quero mudar\" e ser recebida com carinho.",
+        "O Connect nasceu desse desejo: criar um encontro em que cada mulher possa desacelerar, ouvir e ser ouvida, aprender com uma profissional convidada e perceber que não está sozinha."
+      ],
+      "destaque": "A vela é o nosso símbolo: uma luz pequena, acesa com intenção, que lembra que cuidar de si também é importante."
+    },
+    "objetivos": {
+      "titulo": "O que buscamos em cada encontro",
+      "itens": [
+        {
+          "icone": "relogio",
+          "titulo": "Pausa",
+          "texto": "Um tempo fora da rotina para respirar, desacelerar e olhar para dentro."
+        },
+        {
+          "icone": "coracao",
+          "titulo": "Escuta",
+          "texto": "Falar e ouvir com respeito, sem julgamentos e sem comparações."
+        },
+        {
+          "icone": "folha",
+          "titulo": "Conhecimento",
+          "texto": "Uma profissional convidada traz um tema e ferramentas simples de bem-estar para o dia a dia."
+        },
+        {
+          "icone": "pessoas",
+          "titulo": "Conexão",
+          "texto": "Encontrar outras mulheres e formar uma rede de apoio que continua depois do encontro."
+        },
+        {
+          "icone": "chama",
+          "titulo": "Intenção",
+          "texto": "Sair com uma intenção clara para si mesma, simbolizada por uma vela acesa."
+        }
+      ]
+    },
+    "paraQuem": {
+      "titulo": "Para quem é",
+      "texto": "Para mulheres de qualquer idade, profissão, história ou crença, inclusive para quem não tem religião. Não é preciso nenhum preparo: basta querer um momento para si."
+    },
+    "eNaoE": {
+      "titulo": "O que o Connect é, e o que não é",
+      "e": {
+        "titulo": "O Connect é",
+        "itens": [
+          "Um espaço de acolhimento e de troca entre mulheres",
+          "Um momento de bem-estar e de autoconhecimento",
+          "Uma conversa conduzida por uma profissional convidada",
+          "Aberto a todas as crenças"
+        ]
+      },
+      "naoE": {
+        "titulo": "O Connect não é",
+        "itens": [
+          "Terapia ou atendimento individual",
+          "Um grupo religioso",
+          "Um lugar de vendas: o encontro é sobre você",
+          "Um espaço de julgamento ou de comparação"
+        ]
+      }
+    },
+    "compromissos": {
+      "titulo": "Nossos compromissos",
+      "itens": [
+        "Receber cada mulher com respeito, do jeito que ela chegar.",
+        "Respeitar todas as crenças, sem falar de uma religião específica.",
+        "Convidar profissionais qualificadas para conduzir cada tema.",
+        "Pedir que o que é compartilhado no encontro fique entre as participantes.",
+        "Manter o primeiro encontro gratuito, para que todas possam conhecer."
+      ]
+    },
+    "comeco": {
+      "titulo": "O primeiro passo da Luianza",
+      "texto": "O Luianza Connect é por onde a Luianza começa. Os encontros vêm primeiro. Em seguida, chegam as Velas Luianza, de fabricação própria, para levar esse momento de intenção também para dentro de casa."
+    },
+    "palavra": {
+      "titulo": "Uma palavra da Bia",
+      "texto": "Texto provisório: escreva aqui, em primeira pessoa, por que você criou o Luianza Connect e o que deseja que cada mulher sinta ao sair de um encontro.",
+      "assinatura": "Bia, fundadora da Luianza"
+    },
+    "chamada": {
+      "titulo": "Venha acender a sua intenção com a gente",
+      "texto": "O primeiro encontro é gratuito. Garanta a sua vaga ou acompanhe as novidades no Instagram do Luianza Connect."
+    }
+  }
 }

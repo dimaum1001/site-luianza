@@ -34,10 +34,12 @@ const siteSchema = z.object({
     instagramConnect: perfil,
   }),
   home: z.object({
+    seo: z.object({ descricao: z.string() }),
     hero: z.object({
       rotulo: z.string(),
       titulo: z.string(),
       texto: z.string(),
+      selo: z.string().optional(),
       botaoPrincipal: z.string(),
       botaoSecundario: z.string(),
       imagem: z.string(),
@@ -131,6 +133,7 @@ const connectSchema = z.object({
     imagem: z.string(),
     alt: z.string(),
   }),
+  propositoResumo: z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string(), botao: z.string() }),
   pilares: z.object({
     titulo: z.string(),
     itens: z.array(texto.extend({ icone: z.enum(['coracao', 'folha', 'chama', 'brilho', 'pessoas', 'pessoa']) })),
@@ -152,6 +155,25 @@ const connectSchema = z.object({
   }),
   chamada: texto,
   aviso: z.string(),
+  proposito: z.object({
+    seo: z.object({ titulo: z.string(), descricao: z.string() }),
+    abertura: z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string(), imagem: z.string(), alt: z.string() }),
+    porque: z.object({ titulo: z.string(), paragrafos: z.array(z.string()).min(1), destaque: z.string().optional() }),
+    objetivos: z.object({
+      titulo: z.string(),
+      itens: z.array(texto.extend({ icone: z.enum(['coracao', 'folha', 'chama', 'brilho', 'pessoas', 'pessoa', 'relogio']) })),
+    }),
+    paraQuem: texto,
+    eNaoE: z.object({
+      titulo: z.string(),
+      e: z.object({ titulo: z.string(), itens: z.array(z.string()) }),
+      naoE: z.object({ titulo: z.string(), itens: z.array(z.string()) }),
+    }),
+    compromissos: z.object({ titulo: z.string(), itens: z.array(z.string()) }),
+    comeco: texto,
+    palavra: z.object({ titulo: z.string(), texto: z.string(), assinatura: z.string() }),
+    chamada: texto,
+  }),
 });
 
 const lojaSchema = z.object({
@@ -165,7 +187,9 @@ const lojaSchema = z.object({
   produto: z.object({
     botao: z.string(),
     botaoIndisponivel: z.string(),
+    botaoEmBreve: z.string(),
     indisponivel: z.string(),
+    emBreve: z.string(),
     escolhaCor: z.string(),
     intencoes: z.string(),
     tradicao: z.string(),
@@ -179,6 +203,7 @@ const seoSchema = z.object({ titulo: z.string(), descricao: z.string() });
 
 const velasSchema = z.object({
   seo: seoSchema,
+  emBreve: z.object({ rotulo: z.string(), texto: z.string(), botao: z.string(), mensagem: z.string() }),
   abertura: z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string(), imagem: z.string(), alt: z.string() }),
   historia: z.object({
     rotulo: z.string(),

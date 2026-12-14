@@ -1,0 +1,35 @@
+---
+/** Navegação interna das páginas do Luianza Connect. */
+import Icone from './Icone.astro';
+
+const caminho = Astro.url.pathname.replace(/\/$/, '');
+const itens = [
+  { href: '/connect', rotulo: 'O encontro' },
+  { href: '/connect/proposito', rotulo: 'Propósito' },
+  { href: '/connect#proximo-encontro', rotulo: 'Próximo encontro' },
+  { href: '/connect#perguntas', rotulo: 'Perguntas' },
+];
+---
+
+<nav aria-label="Luianza Connect" class="border-b border-linha/70 bg-areia/80">
+  <div class="container-site flex items-center gap-4">
+    <p class="hidden shrink-0 items-center gap-2 font-serif text-lg text-bronze md:flex">
+      <Icone nome="brilho" class="size-3 text-cobre" /> Luianza Connect
+    </p>
+    <ul class="-mx-5 flex flex-1 gap-1 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:justify-end md:px-0">
+      {
+        itens.map((item) => (
+          <li class="shrink-0">
+            <a
+              href={item.href}
+              aria-current={item.href === caminho ? 'page' : undefined}
+              class="flex min-h-12 items-center border-b-2 border-transparent px-3 text-sm whitespace-nowrap text-grafite-suave no-underline hover:text-bronze aria-[current=page]:border-cobre aria-[current=page]:text-bronze"
+            >
+              {item.rotulo}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

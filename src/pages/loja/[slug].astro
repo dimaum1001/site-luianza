@@ -10,7 +10,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Trilha from '../../components/Trilha.astro';
 import ProdutoCard from '../../components/ProdutoCard.astro';
 import Icone from '../../components/Icone.astro';
-import { getProdutos, type Produto } from '../../lib/catalogo';
+import { getProdutos, statusProduto, type Produto } from '../../lib/catalogo';
 import { loja, taxonomia } from '../../lib/conteudo';
 import { formatarPreco } from '../../lib/formato';
 import { hrefCategoria, hrefIntencao } from '../../lib/taxonomia';
@@ -35,9 +35,11 @@ const t = loja.produto;
 
 const url = new URL(`/loja/${produto.id}`, SITE_URL).href;
 const categoria = taxonomia.categorias[d.categoria];
-const indisponivel = !d.disponivel;
+const status = statusProduto(produto);
+const indisponivel = status === 'indisponivel';
+const emBreve = status === 'em-breve';
 
-const hrefPedido = (cor?: string) => linkWhatsApp(mensagemProduto(d.nome, { url, cor, indisponivel }));
+const hrefPedido = (cor?: string) => linkWhatsApp(mensagemProduto(d.nome, { url, cor, indisponivel, emBreve }));
 
 // Produtos relacionados: mais intenções em comum primeiro
 const relacionados = todos
@@ -66,7 +68,7 @@ const imagensLd = await Promise.all(
   imagem={d.fotos[0]!.src}
   imagemAlt={d.fotos[0]!.alt}
   tipo="product"
-  jsonLd={[produtoJsonLd(produto, url, imagensLd), trilhaJsonLd(trilha)]}
+  jsonLd={[produtoJsonLd(produto, url, imagensLd, status), trilhaJsonLd(trilha)]}
 >
   <div class="container-site pb-20 pt-8 sm:pt-10">
     <Trilha itens={trilha} />
@@ -93,9 +95,9 @@ const imagensLd = await Promise.all(
             ))
           }
           {
-            indisponivel && (
-              <p class="absolute left-4 top-4 rounded-full bg-creme/95 px-4 py-1.5 text-sm font-medium text-grafite-suave">
-                {t.indisponivel}
+            (indisponivel || emBreve) && (
+              <p class="absolute left-4 top-4 rounded-full bg-creme/95 px-4 py-1.5 text-sm font-medium text-bronze">
+                {emBreve ? t.emBreve : t.indisponivel}
               </p>
             )
           }
@@ -127,7 +129,7 @@ const imagensLd = await Promise.all(
           <a href={hrefCategoria(d.categoria)} class="text-bronze no-underline hover:underline">{categoria.nome}</a>
         </p>
         <h1 class="mt-3 text-5xl sm:text-6xl">{d.nome}</h1>
-        <p class="mt-4 font-serif text-3xl text-bronze">{formatarPreco(d.preco)}</p>
+        <p class="mt-4 font-serif text-3xl text-bronze">{emBreve ? t.emBreve : formatarPreco(d.preco)}</p>
         <p class="mt-5 text-lg text-grafite-suave">{d.resumo}</p>
 
         <dl class="mt-8 divide-y divide-linha border-y border-linha text-[0.98rem]">
@@ -199,7 +201,7 @@ const imagensLd = await Promise.all(
             data-pedido
           >
             <Icone nome="whatsapp" />
-            {indisponivel ? t.botaoIndisponivel : t.botao}
+            {emBreve ? t.botaoEmBreve : indisponivel ? t.botaoIndisponivel : t.botao}
             <span class="sr-only">(pelo WhatsApp, abre em nova aba)</span>
           </a>
           <p class="mt-4 text-sm text-grafite-suave">{t.aviso}</p>

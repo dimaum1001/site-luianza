@@ -18,6 +18,13 @@ export const SITE_URL = 'https://luianza.com.br';
 export const SHOW_SPIRITUALITY_SECTION = true;
 
 /**
+ * As Velas Luianza (fabricação própria) já estão à venda?
+ * - false: aparecem como "Em breve", sem preço, e o botão vira "Avise-me no lançamento".
+ * - true: aparecem normalmente, como os outros produtos.
+ */
+export const VELAS_LUIANZA_LANCADAS = false;
+
+/**
  * Para onde vai o formulário de orçamento da página "Para empresas e escolas".
  * - 'whatsapp': abre o WhatsApp com a mensagem pronta.
  * - 'email': abre o programa de e-mail da pessoa com a mensagem pronta.

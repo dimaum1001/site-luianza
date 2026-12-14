@@ -3,6 +3,12 @@
     "titulo": "Velas Luianza: velas de 7 dias e velas palito de fabricação própria",
     "descricao": "Velas de 7 dias (250 g) e velas palito em várias cores, feitas pela Luianza em São Paulo. Para a sua casa, a sua fé e os seus momentos de intenção."
   },
+  "emBreve": {
+    "rotulo": "Em breve · Fabricação própria",
+    "texto": "Estamos preparando as nossas próprias velas de 7 dias e velas palito, feitas em São Paulo com cuidado em cada etapa. Quer ser uma das primeiras pessoas a saber do lançamento?",
+    "botao": "Avise-me no lançamento",
+    "mensagem": "Olá, Luianza! Quero ser avisado(a) quando as Velas Luianza forem lançadas."
+  },
   "abertura": {
     "rotulo": "Fabricação própria",
     "titulo": "Velas Luianza",
@@ -23,10 +29,22 @@
   "processo": {
     "titulo": "Como fazemos",
     "passos": [
-      { "titulo": "Cera selecionada", "texto": "Texto provisório: conte qual cera vocês usam e por quê." },
-      { "titulo": "Pavio centralizado", "texto": "Para uma chama estável e uma queima por igual até o fim." },
-      { "titulo": "Cores com cuidado", "texto": "Cada cor é preparada para ficar uniforme do topo à base." },
-      { "titulo": "Conferida uma a uma", "texto": "Antes de chegar até você, cada vela passa pela nossa conferência." }
+      {
+        "titulo": "Cera selecionada",
+        "texto": "Texto provisório: conte qual cera vocês usam e por quê."
+      },
+      {
+        "titulo": "Pavio centralizado",
+        "texto": "Para uma chama estável e uma queima por igual até o fim."
+      },
+      {
+        "titulo": "Cores com cuidado",
+        "texto": "Cada cor é preparada para ficar uniforme do topo à base."
+      },
+      {
+        "titulo": "Conferida uma a uma",
+        "texto": "Antes de chegar até você, cada vela passa pela nossa conferência."
+      }
     ]
   },
   "produtos": {

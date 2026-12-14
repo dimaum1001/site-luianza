@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { SHOW_SPIRITUALITY_SECTION } from '../config';
+import { SHOW_SPIRITUALITY_SECTION, VELAS_LUIANZA_LANCADAS } from '../config';
 
 export type Produto = CollectionEntry<'products'>;
 export type Encontro = CollectionEntry<'events'>;
@@ -19,6 +19,14 @@ export async function getProdutos(): Promise<Produto[]> {
     (p) => SHOW_SPIRITUALITY_SECTION || p.data.categoria !== 'espiritualidade',
   );
   return todos.sort(ordenar);
+}
+
+export type StatusProduto = 'disponivel' | 'indisponivel' | 'em-breve';
+
+/** "em-breve" para as Velas Luianza enquanto VELAS_LUIANZA_LANCADAS = false. */
+export function statusProduto(p: Produto): StatusProduto {
+  if (p.data.categoria === 'velas-luianza' && !VELAS_LUIANZA_LANCADAS) return 'em-breve';
+  return p.data.disponivel ? 'disponivel' : 'indisponivel';
 }
 
 /** Início do dia de hoje (UTC), para comparar com as datas dos encontros. */

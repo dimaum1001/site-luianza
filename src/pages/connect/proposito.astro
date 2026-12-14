@@ -1,0 +1,207 @@
+---
+/**
+ * O propósito do Luianza Connect. Textos em src/content/connect.json → "proposito".
+ * Página de bem-estar: sem produtos e sem conteúdo religioso.
+ */
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NavegacaoConnect from '../../components/NavegacaoConnect.astro';
+import Divisor from '../../components/Divisor.astro';
+import Icone from '../../components/Icone.astro';
+import { connect, site } from '../../lib/conteudo';
+import { imagem } from '../../lib/imagens';
+import { getProximoEncontro } from '../../lib/catalogo';
+import { inscricao, textoData } from '../../lib/encontros';
+import { negocioLocal, trilhaJsonLd } from '../../lib/schema-org';
+
+const p = connect.proposito;
+const { redes } = site;
+const foto = imagem(p.abertura.imagem);
+const proximo = await getProximoEncontro();
+const botao = proximo ? inscricao(proximo) : undefined;
+
+const trilha = [
+  { nome: 'Início', href: '/' },
+  { nome: 'Luianza Connect', href: '/connect' },
+  { nome: 'Propósito', href: '/connect/proposito' },
+];
+---
+
+<BaseLayout titulo={p.seo.titulo} descricao={p.seo.descricao} imagem={foto} imagemAlt={p.abertura.alt} tipo="article" jsonLd={[negocioLocal(), trilhaJsonLd(trilha)]}>
+  <NavegacaoConnect />
+
+  <!-- Abertura -->
+  <section class="relative overflow-hidden" aria-labelledby="titulo-proposito">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-40 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(243_220_184/0.75),transparent)]"
+    >
+    </div>
+    <div class="container-site relative pb-16 pt-14 text-center sm:pt-20">
+      <p class="rotulo">{p.abertura.rotulo}</p>
+      <h1 id="titulo-proposito" class="mx-auto mt-5 max-w-4xl text-5xl sm:text-6xl lg:text-7xl">
+        <span class="texto-luz">{p.abertura.titulo}</span>
+      </h1>
+      <Divisor class="mt-8" />
+      <p class="mx-auto mt-8 max-w-2xl text-xl text-grafite-suave">{p.abertura.texto}</p>
+    </div>
+    <div class="container-site relative">
+      <div class="mx-auto aspect-[16/9] max-w-5xl overflow-hidden rounded-[2rem] bg-areia shadow-suave sm:aspect-[21/9]">
+        <Picture
+          src={foto}
+          alt={p.abertura.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 1024px) 64rem, 100vw"
+          class="size-full object-cover"
+          layout="none"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que -->
+  <section class="py-20 sm:py-28" aria-labelledby="titulo-porque">
+    <div class="container-site max-w-3xl">
+      <h2 id="titulo-porque" class="text-center text-4xl sm:text-5xl">{p.porque.titulo}</h2>
+      <Divisor class="mt-6" />
+      <div class="mt-10 space-y-6 text-lg leading-relaxed text-grafite-suave sm:text-xl">
+        {p.porque.paragrafos.map((t) => <p>{t}</p>)}
+      </div>
+      {
+        p.porque.destaque && (
+          <p class="mt-12 border-l-2 border-ouro pl-6 font-serif text-2xl italic leading-snug text-bronze sm:text-3xl">{p.porque.destaque}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Objetivos -->
+  <section class="border-y border-linha/70 bg-areia/60 py-20 sm:py-28" aria-labelledby="titulo-objetivos">
+    <div class="container-site">
+      <h2 id="titulo-objetivos" class="text-center text-4xl sm:text-5xl">{p.objetivos.titulo}</h2>
+      <Divisor class="mt-6" />
+      <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          p.objetivos.itens.map((o) => (
+            <li class="cartao bg-creme p-7 text-center">
+              <span class="mx-auto grid size-14 place-items-center rounded-full bg-areia text-cobre">
+                <Icone nome={o.icone} class="size-7" />
+              </span>
+              <h3 class="mt-5 text-2xl">{o.titulo}</h3>
+              <p class="mt-2 text-[0.98rem] text-grafite-suave">{o.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Para quem / é e não é -->
+  <section class="py-20 sm:py-28" aria-labelledby="titulo-para-quem">
+    <div class="container-site">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 id="titulo-para-quem" class="text-4xl sm:text-5xl">{p.paraQuem.titulo}</h2>
+        <p class="mt-6 text-xl text-grafite-suave">{p.paraQuem.texto}</p>
+      </div>
+
+      <h2 class="mt-24 text-center text-4xl sm:text-5xl">{p.eNaoE.titulo}</h2>
+      <Divisor class="mt-6" />
+      <div class="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+        <div class="cartao bg-creme p-8">
+          <h3 class="text-3xl text-bronze">{p.eNaoE.e.titulo}</h3>
+          <ul class="mt-5 space-y-3">
+            {
+              p.eNaoE.e.itens.map((i) => (
+                <li class="flex gap-3">
+                  <Icone nome="check" class="mt-1 size-5 shrink-0 text-cobre" />
+                  {i}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-linha bg-areia/50 p-8">
+          <h3 class="text-3xl">{p.eNaoE.naoE.titulo}</h3>
+          <ul class="mt-5 space-y-3 text-grafite-suave">
+            {
+              p.eNaoE.naoE.itens.map((i) => (
+                <li class="flex gap-3">
+                  <Icone nome="fechar" class="mt-1 size-5 shrink-0 text-grafite-suave" />
+                  {i}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compromissos e começo -->
+  <section class="bg-bronze-escuro py-20 text-creme sm:py-28" aria-labelledby="titulo-compromissos">
+    <div class="container-site grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h2 id="titulo-compromissos" class="text-4xl text-creme sm:text-5xl">{p.compromissos.titulo}</h2>
+        <ul class="mt-8 space-y-4">
+          {
+            p.compromissos.itens.map((i) => (
+              <li class="flex gap-3 text-lg text-creme/90">
+                <Icone nome="brilho" class="mt-1.5 size-4 shrink-0 text-ouro" />
+                {i}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="flex flex-col justify-center rounded-3xl border border-creme/15 bg-creme/5 p-8 sm:p-10">
+        <Icone nome="chama" class="size-9 text-ouro" />
+        <h2 class="mt-4 text-3xl text-creme sm:text-4xl">{p.comeco.titulo}</h2>
+        <p class="mt-4 text-lg text-creme/85">{p.comeco.texto}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Palavra da Bia -->
+  <section class="py-20 sm:py-28" aria-labelledby="titulo-palavra">
+    <figure class="container-site max-w-3xl text-center">
+      <h2 id="titulo-palavra" class="rotulo">{p.palavra.titulo}</h2>
+      <blockquote class="mt-6 font-serif text-3xl italic leading-snug text-grafite sm:text-4xl">“{p.palavra.texto}”</blockquote>
+      <figcaption class="mt-6 text-grafite-suave">{p.palavra.assinatura}</figcaption>
+    </figure>
+  </section>
+
+  <!-- Chamada -->
+  <section class="pb-8" aria-labelledby="titulo-chamada-proposito">
+    <div class="container-site">
+      <div class="cartao mx-auto max-w-4xl bg-areia/60 p-10 text-center sm:p-14">
+        <Icone nome="chama" class="mx-auto size-10 text-cobre" />
+        <h2 id="titulo-chamada-proposito" class="mt-4 text-4xl sm:text-5xl">{p.chamada.titulo}</h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg text-grafite-suave">{p.chamada.texto}</p>
+        {proximo && <p class="mt-4 font-medium text-bronze">Próximo encontro: {textoData(proximo)}</p>}
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          {
+            botao ? (
+              <a href={botao.href} class="btn btn-primario" target="_blank" rel="noopener">
+                <Icone nome={botao.viaWhatsApp ? 'whatsapp' : 'externo'} />
+                Quero participar
+                <span class="sr-only">(abre em nova aba)</span>
+              </a>
+            ) : (
+              <a href="/connect#proximo-encontro" class="btn btn-primario">
+                Ver o próximo encontro
+              </a>
+            )
+          }
+          <a href={redes.instagramConnect.url} class="btn btn-secundario" target="_blank" rel="noopener">
+            <Icone nome="instagram" />@{redes.instagramConnect.usuario}
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+      <p class="mx-auto mt-8 max-w-2xl text-center text-sm text-grafite-suave">{connect.aviso}</p>
+    </div>
+  </section>
+</BaseLayout>
