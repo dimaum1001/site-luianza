@@ -139,6 +139,16 @@ Descrição do encontro.
 
 ---
 
+### Textos da página do Connect
+
+Ficam em `src/content/connect.json`: abertura, pilares, passo a passo, galeria de fotos, perguntas frequentes e aviso.
+A descrição de cada encontro (o texto abaixo do `---` no arquivo do encontro) aparece logo abaixo do card do próximo encontro.
+Se a convidada tiver `nome` e `bio` preenchidos, aparece também o bloco "Sobre a convidada".
+
+> A página do Connect não mostra produtos. Mantenha o Connect separado da loja e da Espiritualidade.
+
+---
+
 ## 6. Trocar fotos
 
 1. Coloque a foto em `src/assets/` (por exemplo, `src/assets/produtos/`). Formatos: JPG, PNG ou WebP.

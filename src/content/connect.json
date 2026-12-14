@@ -1,0 +1,142 @@
+{
+  "seo": {
+    "titulo": "Luianza Connect: encontro de bem-estar para mulheres em São Paulo",
+    "descricao": "Encontros de acolhimento, bem-estar e autoconhecimento para mulheres em São Paulo, com uma profissional convidada a cada edição. O primeiro encontro é gratuito."
+  },
+  "abertura": {
+    "rotulo": "Encontros para mulheres",
+    "titulo": "Um encontro para se ouvir com carinho",
+    "texto": "O Luianza Connect é um encontro de acolhimento, bem-estar e autoconhecimento para mulheres. Uma pausa na rotina para conversar, trocar experiências e cuidar de si, ao lado de outras mulheres e de uma profissional convidada.",
+    "destaque": "O primeiro encontro é gratuito.",
+    "imagem": "placeholders/evento.jpg",
+    "alt": "Mulheres reunidas em roda de conversa em um ambiente acolhedor"
+  },
+  "pilares": {
+    "titulo": "O que é o Connect",
+    "itens": [
+      {
+        "icone": "maos",
+        "titulo": "Acolhimento",
+        "texto": "Um ambiente seguro e sem julgamentos, onde cada mulher pode falar ou só ouvir, no seu tempo."
+      },
+      {
+        "icone": "folha",
+        "titulo": "Bem-estar",
+        "texto": "Um momento para desacelerar, respirar e olhar para si com mais gentileza."
+      },
+      {
+        "icone": "chama",
+        "titulo": "Autoconhecimento",
+        "texto": "A cada edição, uma profissional convidada traz um tema para a conversa. A primeira é uma psicóloga."
+      }
+    ]
+  },
+  "comoFunciona": {
+    "rotulo": "Passo a passo",
+    "titulo": "Como funciona o encontro",
+    "passos": [
+      {
+        "titulo": "Você se inscreve",
+        "texto": "Pelo botão \"Quero participar\". As vagas são limitadas para que todas possam ser ouvidas."
+      },
+      {
+        "titulo": "Chega e é recebida",
+        "texto": "Um ambiente preparado com cuidado, com chá, aromas e luz suave."
+      },
+      {
+        "titulo": "Roda de conversa",
+        "texto": "A profissional convidada apresenta o tema e conduz a conversa. Ninguém é obrigada a falar."
+      },
+      {
+        "titulo": "Um momento para a sua intenção",
+        "texto": "Para encerrar, cada participante acende uma vela com a intenção que quer levar para casa."
+      }
+    ]
+  },
+  "proximo": {
+    "rotulo": "Agenda",
+    "titulo": "Próxima edição",
+    "semEncontro": "As próximas datas serão divulgadas em breve. Siga o Instagram do Luianza Connect para não perder.",
+    "outros": "Outras datas"
+  },
+  "convidada": {
+    "titulo": "Sobre a convidada"
+  },
+  "galeria": {
+    "rotulo": "Galeria",
+    "titulo": "Momentos do Connect",
+    "fotos": [
+      {
+        "imagem": "placeholders/galeria.jpg",
+        "alt": "Foto provisória da galeria do Luianza Connect"
+      },
+      {
+        "imagem": "placeholders/galeria.jpg",
+        "alt": "Foto provisória da galeria do Luianza Connect"
+      },
+      {
+        "imagem": "placeholders/galeria.jpg",
+        "alt": "Foto provisória da galeria do Luianza Connect"
+      },
+      {
+        "imagem": "placeholders/galeria.jpg",
+        "alt": "Foto provisória da galeria do Luianza Connect"
+      },
+      {
+        "imagem": "placeholders/galeria.jpg",
+        "alt": "Foto provisória da galeria do Luianza Connect"
+      },
+      {
+        "imagem": "placeholders/galeria.jpg",
+        "alt": "Foto provisória da galeria do Luianza Connect"
+      }
+    ]
+  },
+  "perguntas": {
+    "rotulo": "Dúvidas",
+    "titulo": "Perguntas frequentes",
+    "itens": [
+      {
+        "pergunta": "Quem pode participar?",
+        "resposta": "Mulheres que desejam um momento de pausa, conversa e cuidado. Não é preciso nenhum preparo nem conhecer o tema antes."
+      },
+      {
+        "pergunta": "Quanto custa?",
+        "resposta": "O primeiro encontro é gratuito. Quando houver valor nas próximas edições, ele será informado na divulgação de cada encontro."
+      },
+      {
+        "pergunta": "Como faço a inscrição?",
+        "resposta": "Pelo botão \"Quero participar\" nesta página. As vagas são limitadas, então recomendamos garantir a sua com antecedência."
+      },
+      {
+        "pergunta": "O encontro é uma sessão de terapia?",
+        "resposta": "Não. O Luianza Connect é um espaço de bem-estar e acolhimento e não substitui acompanhamento psicológico ou médico. Se você estiver passando por um momento difícil, procure um profissional de saúde. Em situação de crise, o CVV atende 24 horas, de graça, pelo telefone 188."
+      },
+      {
+        "pergunta": "Preciso ter alguma religião?",
+        "resposta": "Não. O Connect é aberto a todas as mulheres, de qualquer crença ou sem religião. Os encontros falam de bem-estar e autoconhecimento."
+      },
+      {
+        "pergunta": "Preciso falar durante a roda?",
+        "resposta": "Só se quiser. Você pode participar apenas ouvindo. Pedimos que o que for compartilhado no encontro fique entre as participantes."
+      },
+      {
+        "pergunta": "O que devo levar?",
+        "resposta": "Só você mesma. Venha com roupa confortável."
+      },
+      {
+        "pergunta": "Posso levar o Connect para a minha empresa ou escola?",
+        "resposta": "Sim. Organizamos encontros para equipes.",
+        "link": {
+          "href": "/empresas",
+          "texto": "Ver opções para empresas e escolas"
+        }
+      }
+    ]
+  },
+  "chamada": {
+    "titulo": "Acompanhe o Connect",
+    "texto": "Datas, temas e convidadas são divulgados primeiro no Instagram do Luianza Connect."
+  },
+  "aviso": "O Luianza Connect é um espaço de bem-estar e acolhimento. Não é terapia e não substitui acompanhamento profissional."
+}

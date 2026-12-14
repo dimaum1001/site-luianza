@@ -5,6 +5,7 @@
 import { z } from 'astro/zod';
 import siteJson from '../content/site.json';
 import taxonomiaJson from '../content/taxonomia.json';
+import connectJson from '../content/connect.json';
 import { CATEGORIAS, INTENCOES, TRADICOES } from './taxonomia';
 
 const perfil = z.object({ usuario: z.string(), url: z.url() });
@@ -92,6 +93,42 @@ const taxonomiaSchema = z.object({
   tradicoes: z.record(z.enum(TRADICOES), z.object({ nome: z.string() })),
 });
 
+const texto = z.object({ titulo: z.string(), texto: z.string() });
+const fotoJson = z.object({ imagem: z.string(), alt: z.string().min(3) });
+
+const connectSchema = z.object({
+  seo: z.object({ titulo: z.string(), descricao: z.string() }),
+  abertura: z.object({
+    rotulo: z.string(),
+    titulo: z.string(),
+    texto: z.string(),
+    destaque: z.string().optional(),
+    imagem: z.string(),
+    alt: z.string(),
+  }),
+  pilares: z.object({
+    titulo: z.string(),
+    itens: z.array(texto.extend({ icone: z.enum(['maos', 'folha', 'chama', 'brilho', 'pessoas']) })),
+  }),
+  comoFunciona: z.object({ rotulo: z.string(), titulo: z.string(), passos: z.array(texto) }),
+  proximo: z.object({ rotulo: z.string(), titulo: z.string(), semEncontro: z.string(), outros: z.string() }),
+  convidada: z.object({ titulo: z.string() }),
+  galeria: z.object({ rotulo: z.string(), titulo: z.string(), fotos: z.array(fotoJson) }),
+  perguntas: z.object({
+    rotulo: z.string(),
+    titulo: z.string(),
+    itens: z.array(
+      z.object({
+        pergunta: z.string(),
+        resposta: z.string(),
+        link: z.object({ href: z.string(), texto: z.string() }).optional(),
+      }),
+    ),
+  }),
+  chamada: texto,
+  aviso: z.string(),
+});
+
 function validar<T>(nome: string, schema: z.ZodType<T>, dados: unknown): T {
   const resultado = schema.safeParse(dados);
   if (!resultado.success) {
@@ -102,4 +139,5 @@ function validar<T>(nome: string, schema: z.ZodType<T>, dados: unknown): T {
 
 export const site = validar('site.json', siteSchema, siteJson);
 export const taxonomia = validar('taxonomia.json', taxonomiaSchema, taxonomiaJson);
+export const connect = validar('connect.json', connectSchema, connectJson);
 export type Site = typeof site;

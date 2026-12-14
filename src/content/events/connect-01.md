@@ -20,5 +20,3 @@ fotos:
 ---
 
 Texto de exemplo. Uma tarde para desacelerar, conversar e se ouvir com carinho, ao lado de outras mulheres. Cada edição tem uma profissional convidada, e neste primeiro encontro a conversa é conduzida por uma psicóloga.
-
-O encontro é um espaço de bem-estar e acolhimento. Não é terapia nem substitui acompanhamento profissional.
