@@ -1,0 +1,56 @@
+{
+  "intencoes": {
+    "calma": {
+      "nome": "Calma",
+      "descricao": "Para desacelerar, respirar fundo e voltar para si."
+    },
+    "protecao": {
+      "nome": "Proteção",
+      "descricao": "Para firmar o seu desejo de cuidado e amparo, para você e para quem você ama."
+    },
+    "gratidao": {
+      "nome": "Gratidão",
+      "descricao": "Para agradecer pelo que já chegou e celebrar as pequenas coisas."
+    },
+    "prosperidade": {
+      "nome": "Prosperidade",
+      "descricao": "Um momento para a sua intenção de abundância e de novos caminhos."
+    },
+    "amor": {
+      "nome": "Amor",
+      "descricao": "Para celebrar o afeto: por você, pelos outros e pela vida."
+    },
+    "recomeco": {
+      "nome": "Recomeço",
+      "descricao": "Para marcar um novo ciclo com leveza e esperança."
+    },
+    "devocao": {
+      "nome": "Devoção",
+      "descricao": "Para o seu momento de fé, do jeito que você acredita."
+    }
+  },
+  "categorias": {
+    "velas-aromaticas": {
+      "nome": "Velas aromáticas",
+      "descricao": "Aromas para a casa, para presentear e para os seus momentos de pausa."
+    },
+    "velas-luianza": {
+      "nome": "Velas Luianza",
+      "descricao": "Nossa fabricação própria: velas de 7 dias (250 g) e velas palito em várias cores."
+    },
+    "espiritualidade": {
+      "nome": "Espiritualidade",
+      "descricao": "Velas, incensos, ervas, imagens e itens para quem tem fé, de qualquer tradição."
+    },
+    "kits": {
+      "nome": "Kits",
+      "descricao": "Kits de autocuidado para presentear ou para cuidar de quem trabalha com você."
+    }
+  },
+  "tradicoes": {
+    "catolica": { "nome": "Católica" },
+    "matriz-africana": { "nome": "Matriz africana" },
+    "espiritualista": { "nome": "Espiritualista" },
+    "todas-as-fes": { "nome": "Para todas as fés" }
+  }
+}

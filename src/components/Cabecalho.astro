@@ -1,0 +1,109 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { MENU, estaAtivo } from '../lib/navegacao';
+import { linkWhatsApp } from '../lib/whatsapp';
+
+const caminho = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-linha/70 bg-creme/90 backdrop-blur-md supports-[backdrop-filter]:bg-creme/80">
+  <div class="container-site flex h-20 max-w-7xl items-center justify-between gap-6">
+    <Logo />
+
+    <!-- Menu completo (telas grandes) -->
+    <nav aria-label="Menu principal" class="hidden xl:block">
+      <ul class="flex items-center gap-6 whitespace-nowrap">
+        {
+          MENU.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={estaAtivo(item.href, caminho) ? 'page' : undefined}
+                class="relative text-[0.95rem] text-grafite no-underline transition-colors hover:text-bronze aria-[current=page]:text-bronze after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-center after:scale-x-0 after:bg-cobre after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+              >
+                {item.curto ?? item.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={linkWhatsApp()}
+        class="btn btn-primario min-h-11 px-3 text-sm sm:px-5"
+        target="_blank"
+        rel="noopener"
+      >
+        <Icone nome="whatsapp" class="size-5" />
+        <span class="hidden sm:inline">WhatsApp</span>
+        <span class="sr-only"><span class="sm:hidden">WhatsApp </span>(abre em nova aba)</span>
+      </a>
+
+      <!-- Botão do menu (celular e tablet) -->
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full text-grafite transition-colors hover:bg-areia xl:hidden"
+        aria-controls="menu-movel"
+        aria-expanded="false"
+        data-menu-botao
+      >
+        <span class="sr-only" data-menu-rotulo>Abrir menu</span>
+        <Icone nome="menu" class="size-6" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu do celular -->
+  <nav id="menu-movel" aria-label="Menu principal" class="border-t border-linha/70 bg-creme xl:hidden" hidden data-menu>
+    <ul class="container-site flex flex-col py-4">
+      {
+        MENU.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={estaAtivo(item.href, caminho) ? 'page' : undefined}
+              class="flex min-h-12 items-center border-b border-linha/50 font-serif text-2xl text-grafite no-underline aria-[current=page]:text-bronze"
+            >
+              {item.rotulo}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-5">
+        <a href={linkWhatsApp()} class="btn btn-primario w-full" target="_blank" rel="noopener">
+          <Icone nome="whatsapp" class="size-5" />
+          Falar no WhatsApp
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-menu-botao]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const rotulo = document.querySelector<HTMLElement>('[data-menu-rotulo]');
+
+  function alternar(abrir: boolean) {
+    if (!botao || !menu) return;
+    menu.hidden = !abrir;
+    botao.setAttribute('aria-expanded', String(abrir));
+    if (rotulo) rotulo.textContent = abrir ? 'Fechar menu' : 'Abrir menu';
+  }
+
+  botao?.addEventListener('click', () => alternar(menu?.hidden ?? false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) {
+      alternar(false);
+      botao?.focus();
+    }
+  });
+
+  // Fecha o menu se a tela crescer para o tamanho do menu completo
+  matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && alternar(false));
+</script>

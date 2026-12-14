@@ -1,0 +1,63 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { SITE_URL } from '../config';
+import { site } from '../lib/conteudo';
+
+export interface PropsSEO {
+  /** Título da página (sem o nome da marca; ele é adicionado automaticamente). */
+  titulo?: string;
+  /** Descrição para o Google e para o compartilhamento (até ~155 caracteres). */
+  descricao?: string;
+  /** Imagem de compartilhamento. Sem ela, usa public/og-default.jpg. */
+  imagem?: ImageMetadata;
+  imagemAlt?: string;
+  tipo?: 'website' | 'product' | 'article';
+  /** true = pede para o Google não indexar a página. */
+  semIndexar?: boolean;
+  /** Dados estruturados schema.org (um objeto ou uma lista). */
+  jsonLd?: object | object[];
+}
+
+const {
+  titulo,
+  descricao = site.descricao,
+  imagem,
+  imagemAlt = 'Luianza: Acenda a sua intenção.',
+  tipo = 'website',
+  semIndexar = false,
+  jsonLd,
+} = Astro.props as PropsSEO;
+
+const tituloCompleto = titulo ? `${titulo} · ${site.nome}` : `${site.nome} · Velas aromáticas, velas de 7 dias e bem-estar em São Paulo`;
+const canonico = new URL(Astro.url.pathname, SITE_URL).href;
+
+let urlImagem = new URL('/og-default.jpg', SITE_URL).href;
+const larguraImagem = 1200;
+const alturaImagem = 630;
+if (imagem) {
+  const og = await getImage({ src: imagem, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+  urlImagem = new URL(og.src, SITE_URL).href;
+}
+
+const listaJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<title>{tituloCompleto}</title>
+<meta name="description" content={descricao} />
+<link rel="canonical" href={canonico} />
+{semIndexar && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:site_name" content={site.nome} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:type" content={tipo === 'product' ? 'product' : tipo} />
+<meta property="og:title" content={titulo ?? site.nome} />
+<meta property="og:description" content={descricao} />
+<meta property="og:url" content={canonico} />
+<meta property="og:image" content={urlImagem} />
+<meta property="og:image:width" content={String(larguraImagem)} />
+<meta property="og:image:height" content={String(alturaImagem)} />
+<meta property="og:image:alt" content={imagemAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+
+{listaJsonLd.map((dados) => <script type="application/ld+json" set:html={JSON.stringify(dados).replace(/</g, '\\u003c')} />)}

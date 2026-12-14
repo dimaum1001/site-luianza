@@ -1,0 +1,14 @@
+---
+/** Linha dourada com um brilho no meio, como no logo. */
+import Icone from './Icone.astro';
+interface Props {
+  class?: string;
+}
+const { class: classe = '' } = Astro.props;
+---
+
+<div class:list={['flex items-center justify-center gap-3 text-cobre', classe]} aria-hidden="true">
+  <span class="h-px w-16 bg-gradient-to-r from-transparent to-ouro sm:w-24"></span>
+  <Icone nome="brilho" class="size-3" />
+  <span class="h-px w-16 bg-gradient-to-l from-transparent to-ouro sm:w-24"></span>
+</div>

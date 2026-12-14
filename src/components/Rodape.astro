@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import Divisor from './Divisor.astro';
+import logoCompleto from '../assets/marca/logo-completo.png';
+import { MENU } from '../lib/navegacao';
+import { site } from '../lib/conteudo';
+import { linkWhatsApp } from '../lib/whatsapp';
+import { ANALYTICS } from '../config';
+
+const { contato, redes } = site;
+const temAnalytics = Boolean(ANALYTICS.googleAnalyticsId || ANALYTICS.metaPixelId);
+const ano = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-linha bg-areia/70">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1.2fr]">
+    <div class="flex flex-col items-center text-center md:items-start md:text-left">
+      <a href="/" class="no-underline" aria-label="Luianza, página inicial">
+        <Image src={logoCompleto} alt="" width={240} class="w-48 sm:w-56" />
+      </a>
+      <p class="mt-6 max-w-xs text-grafite-suave">
+        Velas, bem-estar e intenção. Feito com cuidado em {contato.cidade} – {contato.uf}.
+      </p>
+    </div>
+
+    <nav aria-label="Rodapé">
+      <h2 class="rotulo mb-5">Navegue</h2>
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-1">
+        <li><a href="/" class="text-grafite no-underline hover:text-bronze hover:underline">Início</a></li>
+        {
+          MENU.map((item) => (
+            <li>
+              <a href={item.href} class="text-grafite no-underline hover:text-bronze hover:underline">
+                {item.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="rotulo mb-5">Fale com a gente</h2>
+      <ul class="space-y-3">
+        <li>
+          <a href={linkWhatsApp()} target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-grafite no-underline hover:text-bronze">
+            <Icone nome="whatsapp" class="size-5 text-cobre" />
+            {contato.whatsappExibicao}
+            <span class="sr-only">(WhatsApp, abre em nova aba)</span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${contato.email}`} class="inline-flex items-center gap-3 text-grafite no-underline hover:text-bronze">
+            <Icone nome="email" class="size-5 text-cobre" />
+            {contato.email}
+          </a>
+        </li>
+        <li>
+          <a href={redes.instagram.url} target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-grafite no-underline hover:text-bronze">
+            <Icone nome="instagram" class="size-5 text-cobre" />
+            @{redes.instagram.usuario}
+            <span class="sr-only">(Instagram da Luianza, abre em nova aba)</span>
+          </a>
+        </li>
+        <li>
+          <a href={redes.instagramConnect.url} target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-grafite no-underline hover:text-bronze">
+            <Icone nome="instagram" class="size-5 text-cobre" />
+            @{redes.instagramConnect.usuario}
+            <span class="sr-only">(Instagram do Luianza Connect, abre em nova aba)</span>
+          </a>
+        </li>
+        <li class="flex items-start gap-3 text-grafite-suave">
+          <Icone nome="local" class="mt-1 size-5 shrink-0 text-cobre" />
+          <span>{contato.regiao}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-linha">
+    <div class="container-site flex flex-col items-center gap-3 py-6 text-sm text-grafite-suave sm:flex-row sm:justify-between">
+      <p>© {ano} Luianza · {contato.cidade} – {contato.uf}</p>
+      <Divisor class="hidden sm:flex" />
+      <p class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+        <a href="/privacidade" class="text-grafite-suave hover:text-bronze">Política de privacidade</a>
+        {
+          temAnalytics && (
+            <button type="button" class="cursor-pointer text-grafite-suave underline decoration-ouro underline-offset-4 hover:text-bronze" data-abrir-consentimento>
+              Preferências de cookies
+            </button>
+          )
+        }
+      </p>
+    </div>
+  </div>
+</footer>

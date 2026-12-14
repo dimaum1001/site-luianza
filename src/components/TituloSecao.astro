@@ -1,0 +1,35 @@
+---
+import Divisor from './Divisor.astro';
+
+interface Props {
+  rotulo?: string;
+  titulo: string;
+  texto?: string;
+  alinhamento?: 'centro' | 'esquerda';
+  /** Nível do título (h1 na abertura das páginas, h2 nas seções). */
+  nivel?: 'h1' | 'h2';
+  id?: string;
+  class?: string;
+}
+
+const {
+  rotulo,
+  titulo,
+  texto,
+  alinhamento = 'centro',
+  nivel: Nivel = 'h2',
+  id,
+  class: classe = '',
+} = Astro.props;
+const centro = alinhamento === 'centro';
+---
+
+<div class:list={[centro ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl', classe]}>
+  {rotulo && <p class="rotulo mb-4">{rotulo}</p>}
+  <Nivel id={id} class:list={[Nivel === 'h1' ? 'text-5xl sm:text-6xl' : 'text-4xl sm:text-5xl']}>
+    {titulo}
+  </Nivel>
+  {centro && <Divisor class="mt-6" />}
+  {texto && <p class="mt-6 text-lg text-grafite-suave">{texto}</p>}
+  <slot />
+</div>

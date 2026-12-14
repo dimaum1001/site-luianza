@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import simbolo from '../assets/marca/logo-simbolo.png';
+import nome from '../assets/marca/logo-nome.png';
+
+interface Props {
+  class?: string;
+}
+const { class: classe = '' } = Astro.props;
+---
+
+<a href="/" class:list={['inline-flex items-center gap-3 no-underline', classe]} aria-label="Luianza, página inicial">
+  <Image src={simbolo} alt="" class="h-11 w-auto sm:h-12" height={96} loading="eager" layout="none" />
+  <Image src={nome} alt="" class="h-[15px] w-auto sm:h-[18px]" height={36} loading="eager" layout="none" />
+</a>

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import SEO, { type PropsSEO } from '../components/SEO.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import AvisoConsentimento from '../components/AvisoConsentimento.astro';
+
+type Props = PropsSEO;
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f5f1" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO {...props} />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#conteudo"
+      class="sr-only-focusable fixed left-4 top-4 z-50 rounded-full bg-bronze px-5 py-3 text-creme no-underline focus:text-creme"
+    >
+      Pular para o conteúdo
+    </a>
+    <Cabecalho />
+    <main id="conteudo" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Rodape />
+    <AvisoConsentimento />
+  </body>
+</html>

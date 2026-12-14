@@ -1,0 +1,28 @@
+---
+/**
+ * Página inicial PROVISÓRIA (etapa da base).
+ * Será substituída pela Home completa na próxima etapa.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icone from '../components/Icone.astro';
+import logoCompleto from '../assets/marca/logo-completo.png';
+import { site } from '../lib/conteudo';
+import { negocioLocal } from '../lib/schema-org';
+import { linkWhatsApp } from '../lib/whatsapp';
+---
+
+<BaseLayout jsonLd={negocioLocal()}>
+  <section class="container-site flex flex-col items-center py-20 text-center sm:py-28">
+    <h1 class="sr-only">{site.nome}: {site.slogan}</h1>
+    <Image src={logoCompleto} alt="Luianza: Acenda a sua intenção" width={480} class="w-72 sm:w-[30rem]" loading="eager" fetchpriority="high" />
+    <p class="mt-10 max-w-xl text-lg text-grafite-suave">{site.home.hero.texto}</p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href="/loja" class="btn btn-primario">{site.home.hero.botaoPrincipal}<Icone nome="seta" class="size-4" /></a>
+      <a href={linkWhatsApp()} class="btn btn-secundario" target="_blank" rel="noopener">
+        <Icone nome="whatsapp" />{site.home.hero.botaoSecundario}
+      </a>
+    </div>
+    <p class="mt-10 text-sm text-grafite-suave">Site em construção · <a href="/guia-de-estilo">ver guia de estilo</a></p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,176 @@
+/* Fontes hospedadas no próprio site (sem Google Fonts → mais rápido e sem enviar dados a terceiros) */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/jost/wght.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Tema Luianza: cores tiradas do logo (bronze → cobre → ouro sobre creme)
+   Contraste sobre o creme:
+   - grafite 14:1 · grafite-suave 7:1 · bronze 6,7:1  → texto comum (AA)
+   - cobre ~4:1 → só texto grande (títulos) e ícones
+   - ouro → só decoração (brilhos, divisórias), nunca texto
+------------------------------------------------------------------- */
+@theme {
+  --color-creme: #f9f5f1;
+  --color-areia: #f1e8de;
+  --color-linha: #e4d5c4;
+  --color-ouro: #e3b57c;
+  --color-ouro-claro: #f3dcb8;
+  --color-cobre: #a8692f;
+  --color-bronze: #7a4a26;
+  --color-bronze-escuro: #5e3719;
+  --color-grafite: #2f2622;
+  --color-grafite-suave: #5c4f47;
+
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost Variable', 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --tracking-marca: 0.32em;
+
+  --shadow-chama: 0 0 0 1px rgb(227 181 124 / 0.35), 0 6px 28px -4px rgb(227 181 124 / 0.75);
+  --shadow-suave: 0 1px 2px rgb(47 38 34 / 0.04), 0 8px 24px -12px rgb(47 38 34 / 0.18);
+
+  --animate-tremeluz: tremeluz 2.4s ease-in-out infinite;
+
+  @keyframes tremeluz {
+    0%, 100% { box-shadow: 0 0 0 1px rgb(227 181 124 / 0.35), 0 6px 28px -4px rgb(227 181 124 / 0.7); }
+    45% { box-shadow: 0 0 0 1px rgb(227 181 124 / 0.45), 0 4px 34px -2px rgb(227 181 124 / 0.9); }
+    70% { box-shadow: 0 0 0 1px rgb(227 181 124 / 0.3), 0 8px 24px -6px rgb(227 181 124 / 0.6); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-creme font-sans text-grafite antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif text-grafite;
+    font-weight: 500;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply text-bronze underline decoration-ouro decoration-1 underline-offset-4 transition-colors;
+  }
+  a:hover {
+    @apply text-bronze-escuro decoration-cobre;
+  }
+
+  ::selection {
+    @apply bg-ouro-claro text-grafite;
+  }
+
+  /* Foco sempre visível para quem navega pelo teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Contêiner padrão */
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Rótulo pequeno em caixa alta, inspirado no "ACENDA A SUA INTENÇÃO" do logo */
+  .rotulo {
+    @apply font-sans text-xs font-medium uppercase text-bronze;
+    letter-spacing: 0.24em;
+  }
+
+  /* Gradiente metálico do logo, restrito a tons escuros para manter contraste ≥ 3:1 (texto grande) */
+  .texto-luz {
+    color: var(--color-bronze);
+    background-image: linear-gradient(100deg, #5e3719 0%, #9a5e2a 35%, #b0743c 52%, #8a5328 72%, #5e3719 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Botões: use sempre "btn" + uma variante, ex.: class="btn btn-primario" */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 font-sans text-[0.95rem] font-medium tracking-wide no-underline transition duration-300;
+  }
+  .btn-primario {
+    @apply bg-bronze text-creme hover:bg-bronze-escuro hover:text-creme;
+  }
+  .btn-secundario {
+    @apply border border-bronze bg-transparent text-bronze hover:bg-bronze hover:text-creme;
+  }
+  .btn-claro {
+    @apply bg-creme text-bronze-escuro hover:bg-white hover:text-bronze-escuro;
+  }
+
+  /* Brilho suave de chama no hover/foco dos botões */
+  .btn:hover,
+  .btn:focus-visible {
+    box-shadow: var(--shadow-chama);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:hover,
+    .btn:focus-visible {
+      animation: var(--animate-tremeluz);
+    }
+  }
+
+  /* Cartões */
+  .cartao {
+    @apply rounded-2xl border border-linha bg-white/60 shadow-suave;
+  }
+
+  /* Texto corrido vindo de Markdown */
+  .prosa > * + * {
+    margin-top: 1em;
+  }
+  .prosa h2 {
+    @apply mt-10 text-3xl;
+  }
+  .prosa h3 {
+    @apply mt-8 text-2xl;
+  }
+  .prosa ul {
+    @apply list-disc pl-6;
+  }
+  .prosa ol {
+    @apply list-decimal pl-6;
+  }
+  .prosa li + li {
+    margin-top: 0.35em;
+  }
+}
+
+@layer utilities {
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    @apply sr-only;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

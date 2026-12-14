@@ -1,0 +1,74 @@
+{
+  "nome": "Luianza",
+  "slogan": "Acenda a sua intenção.",
+  "descricao": "Velas aromáticas, velas de 7 dias de fabricação própria, artigos de espiritualidade e encontros de bem-estar para mulheres em São Paulo. Tudo começa com uma intenção.",
+  "contato": {
+    "whatsapp": "5511914288952",
+    "whatsappExibicao": "(11) 91428-8952",
+    "mensagemWhatsapp": "Olá, Luianza! Vim pelo site e gostaria de saber mais.",
+    "email": "contato@luianza.com.br",
+    "emailOrcamentos": "contato@luianza.com.br",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "regiao": "Atendemos em São Paulo e região. Consulte envio para outras cidades.",
+    "horario": "Atendimento pelo WhatsApp de segunda a sábado."
+  },
+  "redes": {
+    "instagram": {
+      "usuario": "luianza",
+      "url": "https://www.instagram.com/luianza/"
+    },
+    "instagramConnect": {
+      "usuario": "luianzaconnect",
+      "url": "https://www.instagram.com/luianzaconnect/"
+    }
+  },
+  "home": {
+    "hero": {
+      "rotulo": "Velas · Bem-estar · Intenção",
+      "titulo": "Acenda a sua intenção.",
+      "texto": "Velas feitas com cuidado para os seus momentos de pausa, de fé e de recomeço. E encontros para mulheres que querem se ouvir com mais carinho.",
+      "botaoPrincipal": "Conhecer a loja",
+      "botaoSecundario": "Falar no WhatsApp"
+    },
+    "frentes": {
+      "titulo": "Uma luz para cada momento",
+      "texto": "Tudo começa com uma intenção. Escolha por onde quer começar."
+    },
+    "depoimentos": {
+      "titulo": "Quem já acendeu a sua intenção",
+      "itens": [
+        {
+          "texto": "Espaço reservado para um depoimento real de cliente. Peça autorização antes de publicar.",
+          "autora": "Nome da cliente",
+          "contexto": "Cliente da loja"
+        },
+        {
+          "texto": "Espaço reservado para um depoimento de quem participou do Luianza Connect.",
+          "autora": "Nome da participante",
+          "contexto": "Participante do Luianza Connect"
+        },
+        {
+          "texto": "Espaço reservado para um depoimento de empresa ou escola que encomendou kits.",
+          "autora": "Nome e empresa",
+          "contexto": "Kits para equipes"
+        }
+      ]
+    },
+    "empresas": {
+      "titulo": "Um cuidado para a sua equipe",
+      "texto": "Kits de autocuidado sob medida e encontros de acolhimento para empresas e escolas. Para datas especiais, ações de bem-estar ou para dizer obrigado.",
+      "botao": "Pedir orçamento"
+    }
+  },
+  "sobre": {
+    "titulo": "Oi, eu sou a Bia.",
+    "subtitulo": "Fundadora da Luianza",
+    "paragrafos": [
+      "Texto provisório: conte aqui, em primeira pessoa, como a Luianza nasceu. Qual foi o momento em que você acendeu a primeira vela com uma intenção e percebeu que queria compartilhar isso com outras pessoas?",
+      "Fale sobre o cuidado na fabricação das velas, sobre o desejo de acolher pessoas de todas as crenças e sobre o que você espera que cada cliente sinta ao acender uma vela Luianza.",
+      "Conte também por que criou o Luianza Connect: um espaço para mulheres se encontrarem, conversarem e se cuidarem."
+    ],
+    "assinatura": "Com carinho, Bia"
+  }
+}

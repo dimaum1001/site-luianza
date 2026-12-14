@@ -1,0 +1,96 @@
+---
+/**
+ * Guia de estilo interno: cores, fontes, botões e ícones do site.
+ * Não aparece no menu, nem no Google (noindex), nem no sitemap.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import Divisor from '../components/Divisor.astro';
+import Icone from '../components/Icone.astro';
+import { getProdutos, getEncontros } from '../lib/catalogo';
+import { taxonomia } from '../lib/conteudo';
+import { SHOW_SPIRITUALITY_SECTION } from '../config';
+
+const cores = [
+  { nome: 'Creme', classe: 'bg-creme', hex: '#F9F5F1', uso: 'Fundo' },
+  { nome: 'Areia', classe: 'bg-areia', hex: '#F1E8DE', uso: 'Superfícies e cards' },
+  { nome: 'Linha', classe: 'bg-linha', hex: '#E4D5C4', uso: 'Bordas' },
+  { nome: 'Ouro', classe: 'bg-ouro', hex: '#E3B57C', uso: 'Só decoração (brilhos)' },
+  { nome: 'Cobre', classe: 'bg-cobre', hex: '#A8692F', uso: 'Títulos grandes e ícones' },
+  { nome: 'Bronze', classe: 'bg-bronze', hex: '#7A4A26', uso: 'Botões, links, destaques' },
+  { nome: 'Grafite', classe: 'bg-grafite', hex: '#2F2622', uso: 'Texto' },
+  { nome: 'Grafite suave', classe: 'bg-grafite-suave', hex: '#5C4F47', uso: 'Texto de apoio' },
+];
+const icones = ['chama', 'brilho', 'folha', 'maos', 'presente', 'whatsapp', 'instagram', 'email', 'local', 'calendario', 'relogio', 'pessoas', 'seta', 'externo', 'check'] as const;
+
+const produtos = await getProdutos();
+const { proximos, passados } = await getEncontros();
+---
+
+<BaseLayout titulo="Guia de estilo" semIndexar>
+  <div class="container-site space-y-24 py-20">
+    <TituloSecao nivel="h1" rotulo="Uso interno" titulo="Guia de estilo" texto="As cores, fontes e componentes do site da Luianza." />
+
+    <section aria-labelledby="t-cores">
+      <h2 id="t-cores" class="text-3xl">Cores</h2>
+      <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          cores.map((c) => (
+            <li class="cartao overflow-hidden">
+              <div class:list={['h-20 border-b border-linha', c.classe]} />
+              <div class="p-4 text-sm">
+                <p class="font-medium">{c.nome}</p>
+                <p class="text-grafite-suave">{c.hex}</p>
+                <p class="text-grafite-suave">{c.uso}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-tipo" class="space-y-5">
+      <h2 id="t-tipo" class="text-3xl">Tipografia</h2>
+      <p class="rotulo">Rótulo · Jost em caixa alta</p>
+      <p class="text-6xl font-serif texto-luz">Acenda a sua intenção.</p>
+      <p class="font-serif text-5xl">Título em Cormorant Garamond</p>
+      <p class="font-serif text-3xl italic text-bronze">Um momento para a sua intenção</p>
+      <p class="max-w-2xl">
+        Texto corrido em Jost. Velas aromáticas, velas de 7 dias de fabricação própria, artigos de espiritualidade e
+        encontros de bem-estar para mulheres em São Paulo. Acentuação: ação, coração, intenção, ç, ã, õ, é, ê.
+      </p>
+      <Divisor />
+    </section>
+
+    <section aria-labelledby="t-botoes">
+      <h2 id="t-botoes" class="text-3xl">Botões</h2>
+      <p class="mt-2 text-grafite-suave">Passe o mouse ou navegue com Tab para ver o brilho de chama.</p>
+      <div class="mt-6 flex flex-wrap gap-4 rounded-2xl bg-areia p-6">
+        <a href="#t-botoes" class="btn btn-primario">Botão principal <Icone nome="seta" class="size-4" /></a>
+        <a href="#t-botoes" class="btn btn-secundario">Botão secundário</a>
+        <a href="#t-botoes" class="btn btn-claro">Botão claro</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-icones">
+      <h2 id="t-icones" class="text-3xl">Ícones</h2>
+      <ul class="mt-6 flex flex-wrap gap-6 text-cobre">
+        {icones.map((i) => (
+          <li class="flex flex-col items-center gap-2 text-xs text-grafite-suave">
+            <Icone nome={i} class="size-8 text-cobre" />
+            {i}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-conteudo">
+      <h2 id="t-conteudo" class="text-3xl">Conteúdo carregado</h2>
+      <ul class="mt-4 list-disc pl-6 text-grafite-suave">
+        <li>{produtos.length} produtos visíveis (seção Espiritualidade {SHOW_SPIRITUALITY_SECTION ? 'ativada' : 'desativada'})</li>
+        <li>{proximos.length} encontro(s) futuro(s) ou sem data · {passados.length} encontro(s) passado(s)</li>
+        <li>Intenções: {Object.values(taxonomia.intencoes).map((i) => i.nome).join(', ')}</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
